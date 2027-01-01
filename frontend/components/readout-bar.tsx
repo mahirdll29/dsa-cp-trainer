@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { BrandLockup } from "@/components/brand";
 import { usePathname } from "next/navigation";
 import { api, ApiError } from "@/lib/api";
 import { useAuth } from "@/lib/auth-context";
@@ -79,10 +80,7 @@ export function ReadoutBar() {
   return (
     <header className="sticky top-0 z-30 border-b border-rule bg-surface/95 backdrop-blur supports-[backdrop-filter]:bg-surface/90">
       <div className="mx-auto flex min-h-16 max-w-[100rem] items-center gap-4 px-4 sm:px-6 lg:gap-7">
-        <Link href="/dashboard" aria-label="DSA/CP Trainer overview" className="flex shrink-0 items-center gap-2.5">
-          <span aria-hidden="true" className="grid size-8 place-items-center rounded-sm bg-brand font-mono text-sm font-semibold text-primary-foreground">D</span>
-          <span className="hidden text-sm font-semibold tracking-[-0.02em] sm:inline">DSA/CP Trainer</span>
-        </Link>
+        <BrandLockup href="/dashboard" className="shrink-0" />
 
         <nav aria-label="Product" className="hidden min-w-0 flex-1 items-center gap-1 md:flex">
           {links.map(({ href, label }) => navLink(href, label))}
@@ -107,7 +105,7 @@ export function ReadoutBar() {
         </div>
       </div>
       <div className="flex items-center justify-between border-t border-rule/60 px-4 py-1.5 text-xs text-quiet md:hidden">
-        <span>{pathname === "/dashboard" ? "Overview" : links.find(({ href }) => pathname.startsWith(href))?.label ?? "Trainer"}</span>
+        <span>{pathname === "/dashboard" ? "Overview" : links.find(({ href }) => pathname.startsWith(href))?.label ?? "AlgoVix"}</span>
         <button type="button" onClick={() => void signOut()} className="min-h-9 px-1">Sign out · {user?.name}</button>
       </div>
     </header>

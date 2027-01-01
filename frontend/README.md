@@ -1,4 +1,4 @@
-# Frontend — DSA/CP Trainer
+# AlgoVix Frontend
 
 A designed client over the API in [`../backend`](../backend). It adds **no endpoints, no schema
 changes and no business logic** — every number on screen comes from an endpoint the backend

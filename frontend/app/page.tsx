@@ -1,19 +1,11 @@
 import Link from "next/link";
+import { BrandLockup } from "@/components/brand";
 
 function Arrow({ diagonal = false }: { diagonal?: boolean }) {
   return (
     <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" className="size-4">
       {diagonal ? <path d="M4 12 12 4M5 4h7v7" stroke="currentColor" strokeWidth="1.5" /> : <path d="M2.5 8h10m-4-4 4 4-4 4" stroke="currentColor" strokeWidth="1.5" />}
     </svg>
-  );
-}
-
-function Brand() {
-  return (
-    <Link href="/" className="flex shrink-0 items-center gap-2.5 whitespace-nowrap text-sm font-semibold tracking-[-0.02em] text-ink">
-      <span aria-hidden="true" className="grid size-8 place-items-center rounded-sm bg-brand font-mono text-sm font-semibold text-primary-foreground">D</span>
-      DSA/CP Trainer
-    </Link>
   );
 }
 
@@ -71,8 +63,8 @@ function PricingCards() {
     <div className="grid gap-4 lg:grid-cols-2 lg:gap-5">
       <article className="flex flex-col border border-rule bg-surface p-6 sm:p-8">
         <p className="marketing-label">Start here</p>
-        <h3 className="mt-4 text-2xl font-medium tracking-[-.04em]">Free</h3>
-        <p className="mt-2 text-sm text-quiet">The current DSA/CP Trainer experience.</p>
+        <h3 className="mt-4 text-2xl font-medium tracking-[-.04em]">AlgoVix Free</h3>
+        <p className="mt-2 text-sm text-quiet">The current AlgoVix experience.</p>
         <p className="mt-7 font-mono text-4xl tracking-[-.06em]">₹0 <span className="font-sans text-sm tracking-normal text-quiet">/ forever</span></p>
         <ul className="mt-7 grid gap-3 border-t border-rule pt-6 text-sm">
           {["Codeforces and LeetCode sync", "Mastery insights and recommendations", "Practice sessions, timed hints and explanations", "Revision, similar-problem search and contest mode"].map((item) => <li key={item} className="flex gap-3"><span aria-hidden="true" className="font-mono text-brand">+</span><span>{item}</span></li>)}
@@ -81,7 +73,7 @@ function PricingCards() {
       </article>
       <article className="marketing-dark flex flex-col border border-rule bg-surface p-6 text-ink sm:p-8">
         <p className="font-mono text-xs uppercase tracking-[.14em] text-brand">Annual · details coming later</p>
-        <h3 className="mt-4 text-2xl font-medium tracking-[-.04em]">Premium</h3>
+        <h3 className="mt-4 text-2xl font-medium tracking-[-.04em]">AlgoVix Premium</h3>
         <p className="mt-2 text-sm text-quiet">A plan foundation ready for future features.</p>
         <p className="mt-7 font-mono text-4xl tracking-[-.06em]">₹1,000 <span className="font-sans text-sm tracking-normal text-quiet">/ year</span></p>
         <ul className="mt-7 grid gap-3 border-t border-rule/60 pt-6 text-sm text-quiet">
@@ -102,7 +94,7 @@ export default function HomePage() {
         <div className="marketing-grid pointer-events-none absolute inset-0" />
         <header className="relative z-30 border-b border-rule/40">
           <div className="site-container flex min-h-16 items-center justify-between gap-3 sm:gap-5">
-            <Brand />
+            <BrandLockup />
             <nav aria-label="Main" className="hidden items-center gap-7 text-sm text-quiet md:flex">
               <a className="transition-colors hover:text-ink" href="#how-it-works">How it works</a>
               <a className="transition-colors hover:text-ink" href="#practice">Practice</a>
@@ -122,9 +114,9 @@ export default function HomePage() {
 
         <div className="site-container relative z-10 grid items-center gap-12 pb-20 pt-16 sm:pb-28 sm:pt-24 lg:grid-cols-[.9fr_1.1fr] lg:gap-14 lg:py-28">
           <div className="rise-in">
-            <p className="marketing-label">A deliberate practice coach for DSA & competitive programming</p>
+            <p className="marketing-label">Navigate your way to mastery.</p>
             <h1 className="mt-6 max-w-[11ch] text-5xl font-medium leading-[.98] tracking-[-.065em] sm:text-6xl lg:text-[4.4rem]">Know what to solve next.</h1>
-            <p className="mt-6 max-w-xl text-base leading-7 text-quiet sm:text-lg sm:leading-8">Turn your Codeforces and LeetCode history into a clear picture of your strengths, your gaps, and the next problem worth your time.</p>
+            <p className="mt-6 max-w-xl text-base leading-7 text-quiet sm:text-lg sm:leading-8">AlgoVix is an AI-powered DSA and competitive programming platform. Turn your Codeforces and LeetCode history into a clear picture of your strengths, your gaps, and the next problem worth your time.</p>
             <div className="mt-8 flex flex-wrap items-center gap-3"><Link href="/register" className="inline-flex min-h-12 items-center gap-2 rounded-sm bg-brand px-5 text-sm font-medium text-paper transition-colors hover:brightness-110">Build your practice loop <Arrow /></Link><a href="#how-it-works" className="inline-flex min-h-12 items-center gap-2 px-3 text-sm text-quiet transition-colors hover:text-ink">See how it works <Arrow diagonal /></a></div>
             <div className="mt-12 flex flex-wrap gap-x-6 gap-y-2 border-t border-rule/40 pt-5 font-mono text-[10px] uppercase tracking-[.12em] text-quiet/80"><span>Codeforces + LeetCode</span><span>Mastery-aware queue</span><span>AI-assisted hints</span></div>
           </div>
@@ -135,14 +127,14 @@ export default function HomePage() {
 
       <section id="how-it-works" className="marketing-dark border-t border-rule/40 py-20 sm:py-28">
         <div className="site-container grid gap-10 lg:grid-cols-[.72fr_1.28fr] lg:gap-16">
-          <div><p className="marketing-label">The context problem</p><h2 className="mt-5 max-w-lg text-3xl font-medium leading-tight tracking-[-.045em] sm:text-4xl">Your solve history is a map. Most practice tools never read it.</h2><p className="mt-5 max-w-md text-sm leading-7 text-quiet">A long list of solved problems says what happened. Trainer turns that history into topic-level signals and a next step you can inspect.</p></div>
+          <div><p className="marketing-label">The context problem</p><h2 className="mt-5 max-w-lg text-3xl font-medium leading-tight tracking-[-.045em] sm:text-4xl">Your solve history is a map. Most practice tools never read it.</h2><p className="mt-5 max-w-md text-sm leading-7 text-quiet">A long list of solved problems says what happened. AlgoVix turns that history into topic-level signals and a next step you can inspect.</p></div>
           <div className="border-y border-rule/60 py-7 sm:py-9"><FlowMap /></div>
         </div>
       </section>
 
       <section id="practice" className="marketing-light py-20 sm:py-28">
         <div className="site-container grid items-center gap-10 lg:grid-cols-[.85fr_1.15fr] lg:gap-16">
-          <div><p className="marketing-label">Understand · practice</p><h2 className="mt-5 max-w-lg text-3xl font-medium leading-tight tracking-[-.045em] sm:text-4xl">Every recommendation comes with a reason.</h2><p className="mt-5 max-w-md text-sm leading-7 text-quiet">Start from a topic you have not measured, revisit a problem when its review is due, or choose a focused practice session. The queue explains what signal each pick is meant to build.</p><Link href="/dashboard" className="mt-7 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-ink underline decoration-brand underline-offset-4">Explore the trainer <Arrow /></Link></div>
+          <div><p className="marketing-label">Understand · practice</p><h2 className="mt-5 max-w-lg text-3xl font-medium leading-tight tracking-[-.045em] sm:text-4xl">Every recommendation comes with a reason.</h2><p className="mt-5 max-w-md text-sm leading-7 text-quiet">Start from a topic you have not measured, revisit a problem when its review is due, or choose a focused practice session. The queue explains what signal each pick is meant to build.</p><Link href="/dashboard" className="mt-7 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-ink underline decoration-brand underline-offset-4">Explore AlgoVix <Arrow /></Link></div>
           <div className="overflow-hidden border border-rule bg-surface">
             <div className="flex items-center justify-between border-b border-rule px-4 py-3"><span className="font-mono text-[10px] uppercase tracking-[.14em] text-quiet">Topic profile · sample account</span><span className="font-mono text-[10px] text-quiet">UPDATED AFTER SYNC</span></div>
             <div className="grid gap-0 sm:grid-cols-2">
@@ -166,6 +158,7 @@ export default function HomePage() {
       <section className="marketing-dark py-20 sm:py-28">
         <div className="site-container">
           <div className="grid gap-8 lg:grid-cols-[.8fr_1.2fr] lg:items-end"><div><p className="marketing-label">Built for the long run</p><h2 className="mt-5 max-w-md text-3xl font-medium leading-tight tracking-[-.045em] sm:text-4xl">A training system shaped around how you solve.</h2></div><p className="max-w-xl text-sm leading-7 text-quiet">Connect your existing judges, inspect why a problem was selected, and use different modes when your goal changes. Each tool works from the same practice history.</p></div>
+          <p className="mt-7 max-w-2xl border-l-2 border-brand pl-4 text-sm leading-6 text-quiet"><span className="font-medium text-ink">Vix · future assistant.</span> Vix is AlgoVix’s planned personal AI coding and problem-solving assistant. It is not available yet.</p>
           <div className="mt-10 grid border-l border-t border-rule/60 sm:grid-cols-2 lg:grid-cols-4">{[
             ["01", "Mastery map", "Compare topic strengths with topics that need a first signal."],
             ["02", "Explainable queue", "See the reason attached to every recommended problem."],
@@ -184,7 +177,7 @@ export default function HomePage() {
       </section>
 
       <footer className="marketing-dark border-t border-rule/40 py-7">
-        <div className="site-container flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between"><Brand /><nav aria-label="Footer" className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-quiet"><Link className="min-h-8 hover:text-ink" href="/login">Sign in</Link><Link className="min-h-8 hover:text-ink" href="/register">Create account</Link><Link className="min-h-8 hover:text-ink" href="/pricing">Plans</Link></nav><span className="font-mono text-[10px] uppercase tracking-[.12em] text-quiet/70">Train with intent.</span></div>
+        <div className="site-container flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between"><BrandLockup /><nav aria-label="Footer" className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-quiet"><Link className="min-h-8 hover:text-ink" href="/login">Sign in</Link><Link className="min-h-8 hover:text-ink" href="/register">Create account</Link><Link className="min-h-8 hover:text-ink" href="/pricing">Plans</Link></nav><span className="font-mono text-[10px] uppercase tracking-[.12em] text-quiet/70">Navigate your way to mastery.</span></div>
       </footer>
     </main>
   );

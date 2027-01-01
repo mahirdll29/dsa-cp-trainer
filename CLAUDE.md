@@ -1,4 +1,4 @@
-# AI DSA/CP Coach — Project Context & Working Instructions
+# AlgoVix — Project Context & Working Instructions
 
 ## What this is
 

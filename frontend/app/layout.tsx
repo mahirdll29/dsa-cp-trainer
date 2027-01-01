@@ -4,11 +4,17 @@ import { AuthProvider } from "@/lib/auth-context";
 
 export const metadata: Metadata = {
   title: {
-    default: "DSA/CP Trainer",
-    template: "%s · DSA/CP Trainer",
+    default: "AlgoVix — Navigate your way to mastery.",
+    template: "%s · AlgoVix",
   },
   description:
-    "Deliberate practice for competitive programming. Import your solve history, see where you are actually weak, and get told what to solve next.",
+    "AlgoVix is an AI-powered DSA and competitive programming platform. Navigate your way to mastery with practice shaped by your own solve history.",
+  applicationName: "AlgoVix",
+  category: "education",
+  icons: {
+    icon: [{ url: "/icon.svg", type: "image/svg+xml" }],
+    apple: [{ url: "/apple-icon.png", type: "image/png" }],
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

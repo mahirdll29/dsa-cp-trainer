@@ -1,10 +1,18 @@
-# DSA/CP Trainer
+# AlgoVix
 
-[Live app](https://dsa-cp-trainer.vercel.app)
+**Navigate your way to mastery.**
+
+An AI-powered DSA and Competitive Programming platform that turns Codeforces and LeetCode solve history into topic insights, focused practice, and a clear next step.
+
+[Live AlgoVix app](https://dsa-cp-trainer.vercel.app)
 
 Pulls your solve history from LeetCode and Codeforces, works out which topics you're actually weak
 at, and tells you what to do next. Weak topics first, at a difficulty just above where you're
 comfortable, with spaced repetition for things you've already solved.
+
+**Plans:** AlgoVix Free is ₹0. AlgoVix Premium is ₹1,000/year; its feature details and payment
+flow are not active yet. Vix is the planned name for a future personal AI coding and
+problem-solving assistant and is not available in the current product.
 
 The part that picks problems is ordinary arithmetic and rules. No model is involved in choosing,
 ranking or filtering anything, so the same inputs always give the same output. There is an LLM in

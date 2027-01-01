@@ -3,6 +3,7 @@
 export const PLAN_CATALOG = {
   FREE: {
     tier: "FREE",
+    name: "AlgoVix Free",
     currency: "INR",
     price: 0,
     interval: "forever",
@@ -18,6 +19,7 @@ export const PLAN_CATALOG = {
   },
   PREMIUM: {
     tier: "PREMIUM",
+    name: "AlgoVix Premium",
     currency: "INR",
     price: 1000,
     interval: "year",
