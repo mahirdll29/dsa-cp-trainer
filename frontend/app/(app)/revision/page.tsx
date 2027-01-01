@@ -150,7 +150,7 @@ export default function RevisionPage() {
           <EmptyState
             title="Nothing due today."
             body="Revision items are created when you solve something, and come back on a 1, 3, 7, 14, then 30 day ladder. Solve a few problems and they will show up here."
-            actionHref="/"
+            actionHref="/dashboard"
             actionLabel="See what to solve"
           />
         ) : (

@@ -4,6 +4,7 @@ import cookieParser from "cookie-parser";
 import aiRoutes from "./routes/ai";
 import analyticsRoutes from "./routes/analytics";
 import authRoutes from "./routes/auth";
+import accountRoutes from "./routes/account";
 import codeforcesRoutes from "./routes/codeforces";
 import contestRoutes from "./routes/contests";
 import leetcodeRoutes from "./routes/leetcode";
@@ -39,6 +40,7 @@ app.get("/api/health", (_req, res) => {
 });
 
 app.use("/api/analytics", analyticsRoutes);
+app.use("/api/account", accountRoutes);
 app.use("/api/auth", authRoutes);
 app.use("/api/contests", contestRoutes);
 app.use("/api/mastery", masteryRoutes);

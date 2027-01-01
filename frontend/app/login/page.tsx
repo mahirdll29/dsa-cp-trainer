@@ -20,7 +20,7 @@ export default function LoginPage() {
   // Someone with a valid session should not be looking at a login form. `replace` so
   // the back button does not walk them into a page they are bounced off again.
   useEffect(() => {
-    if (status === "authed") router.replace("/");
+    if (status === "authed") router.replace("/dashboard");
   }, [status, router]);
 
   async function onSubmit(event: React.FormEvent) {
@@ -29,7 +29,7 @@ export default function LoginPage() {
     setError(null);
     try {
       await signIn(email, password);
-      router.replace("/");
+      router.replace("/dashboard");
     } catch (caught) {
       // The backend answers "no such user" and "wrong password" with a byte-identical 401,
       // deliberately, so login cannot be used to discover which addresses are registered.
@@ -75,7 +75,7 @@ export default function LoginPage() {
           invalid={Boolean(error)}
         />
 
-        <Button type="submit" disabled={submitting} className="mt-2 h-9 rounded-[2px]">
+        <Button type="submit" disabled={submitting} className="mt-2 h-12 rounded-sm text-base">
           {/* The button says what is happening, not "Loading". Sign in ->
               Signing in keeps the same verb through the whole action. */}
           {submitting ? "Signing in…" : "Sign in"}

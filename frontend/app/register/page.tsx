@@ -19,7 +19,7 @@ export default function RegisterPage() {
   const [submitting, setSubmitting] = useState(false);
 
   useEffect(() => {
-    if (status === "authed") router.replace("/");
+    if (status === "authed") router.replace("/dashboard");
   }, [status, router]);
 
   async function onSubmit(event: React.FormEvent) {
@@ -30,7 +30,7 @@ export default function RegisterPage() {
       // Registering signs you in: the backend sets the cookie on its 201, so
       // there is no second call to make and no second failure mode to handle.
       await register(name, email, password);
-      router.replace("/");
+      router.replace("/dashboard");
     } catch (caught) {
       setError(caught instanceof ApiError ? caught.message : "Could not reach the server.");
       setSubmitting(false);
@@ -83,7 +83,7 @@ export default function RegisterPage() {
           disabled={submitting}
         />
 
-        <Button type="submit" disabled={submitting} className="mt-2 h-9 rounded-[2px]">
+        <Button type="submit" disabled={submitting} className="mt-2 h-12 rounded-sm text-base">
           {submitting ? "Creating account…" : "Create account"}
         </Button>
       </form>

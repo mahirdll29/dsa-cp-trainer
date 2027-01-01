@@ -15,6 +15,18 @@ export type User = {
   createdAt: string;
 };
 
+// src/routes/account.ts - the persisted subscription state exposed to the browser.
+// Pricing definitions live separately from this account state so later feature gates
+// can consume it without coupling eligibility to presentation components.
+export type PlanTier = "FREE" | "PREMIUM";
+export type SubscriptionStatus = "NONE" | "ACTIVE" | "CANCELED" | "EXPIRED";
+export type AccountPlan = {
+  tier: PlanTier;
+  status: SubscriptionStatus;
+  startedAt: string | null;
+  currentPeriodEndsAt: string | null;
+};
+
 // src/engine/mastery.ts - getMasteryOverview.
 //
 // TopicMasteryView has a masteryScore; UnknownTopicView DOES NOT, and there is no

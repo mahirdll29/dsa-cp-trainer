@@ -29,7 +29,7 @@ export function FormField({
 }) {
   return (
     <div className="grid gap-1.5">
-      <Label htmlFor={id} className="t-body-sm font-medium">
+      <Label htmlFor={id} className="text-sm font-medium">
         {label}
       </Label>
       {/* The border below is bumped from --rule to --quiet, and the dark-mode
@@ -46,10 +46,10 @@ export function FormField({
         disabled={disabled}
         aria-invalid={invalid || undefined}
         aria-describedby={hint ? `${id}-hint` : undefined}
-        className="border-quiet/70 h-9 rounded-[2px] bg-transparent dark:bg-transparent"
+        className="border-quiet/70 h-12 rounded-sm bg-transparent text-base dark:bg-transparent"
       />
       {hint ? (
-        <p id={`${id}-hint`} className="t-body-sm text-quiet">
+        <p id={`${id}-hint`} className="text-sm leading-6 text-quiet">
           {hint}
         </p>
       ) : null}

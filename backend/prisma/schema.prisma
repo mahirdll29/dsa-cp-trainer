@@ -45,6 +45,18 @@ enum SessionStatus {
   ABANDONED
 }
 
+enum PlanTier {
+  FREE
+  PREMIUM
+}
+
+enum SubscriptionStatus {
+  NONE
+  ACTIVE
+  CANCELED
+  EXPIRED
+}
+
 // Separate from SessionStatus rather than shared. A contest that runs out of time
 // has COMPLETED normally, which is not what SOLVED means for a single problem, and
 // merging the two would make one enum answer two different questions.
@@ -68,6 +80,13 @@ model User {
   password  String // bcrypt hash, never plaintext
   name      String
   createdAt DateTime @default(now())
+
+  // Account entitlement state is persisted independently from plan presentation.
+  // New and existing accounts default to Free; payment lifecycle is not wired yet.
+  planTier              PlanTier           @default(FREE)
+  subscriptionStatus    SubscriptionStatus @default(NONE)
+  subscriptionStartedAt DateTime?
+  subscriptionEndsAt    DateTime?
 
   // All seven are the user's OWN data, so all seven cascade on delete.
   linkedAccounts   LinkedAccount[]
