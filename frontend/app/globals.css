@@ -341,12 +341,16 @@
   z-index: 10;
 }
 
+.landing-page {
+  background-color: #09090a;
+}
+
 .landing-page > .marketing-dark {
-  background-color: rgb(9 9 10 / 78%);
+  background-color: transparent;
 }
 
 .landing-page > .marketing-light {
-  background-color: rgb(244 244 243 / 78%);
+  background-color: rgb(244 244 243 / 92%);
 }
 
 @keyframes rise-in {
