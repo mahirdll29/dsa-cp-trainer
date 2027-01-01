@@ -146,7 +146,7 @@ export function ContestSetup({
           type="button"
           onClick={() => void start()}
           disabled={pending}
-          className="border-quiet/70 t-body-sm hover:bg-surface rounded-[2px] border px-3 py-1.5 disabled:opacity-50"
+          className="border-quiet/70 t-body-sm enabled:hover:bg-paper rounded-[2px] border px-3 py-1.5 disabled:opacity-50"
         >
           {pending ? "Selecting problems…" : "Start contest"}
         </button>

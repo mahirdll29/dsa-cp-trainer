@@ -92,7 +92,7 @@ function MeasuredRow({
   const width = Math.abs(scorePct - 50);
 
   return (
-    <tr className="hover:bg-paper/60 group">
+    <tr className="hover:bg-surface">
       <th
         scope="row"
         className="t-body-sm py-[3px] pr-2 text-right leading-snug font-normal whitespace-nowrap sm:pr-3"

@@ -213,7 +213,7 @@ export function ContestLive({
                     className={`t-body-sm shrink-0 rounded-[2px] border px-3 py-1.5 disabled:opacity-50 ${
                       isClaimed
                         ? "border-surplus text-surplus"
-                        : "border-quiet/70 text-quiet hover:bg-surface hover:text-ink"
+                        : "border-quiet/70 text-quiet enabled:hover:bg-paper hover:text-ink"
                     }`}
                   >
                     {isClaimed ? "Solved" : "Mark solved"}
@@ -235,7 +235,7 @@ export function ContestLive({
             type="button"
             onClick={() => void finish()}
             disabled={busy}
-            className="border-quiet/70 t-body-sm text-quiet hover:bg-surface hover:text-ink rounded-[2px] border px-3 py-1.5 disabled:opacity-50"
+            className="border-quiet/70 t-body-sm text-quiet enabled:hover:bg-paper hover:text-ink rounded-[2px] border px-3 py-1.5 disabled:opacity-50"
           >
             {busy ? "Ending…" : "End contest early"}
           </button>

@@ -14,8 +14,14 @@ const LEVEL_LABEL = ["Orientation", "Technique", "Construction"];
 const MAX_LEVEL = 3;
 
 function HintSlot({ level, content }: { level: number; content?: string }) {
+  const reduced = useReducedMotion();
+
   return (
-    <li className="border-rule border-b py-4 last:border-b-0">
+    <motion.li
+      layout
+      transition={reduced ? INSTANT : REORDER}
+      className="border-rule border-b py-4 last:border-b-0"
+    >
       <p className="t-data-xs text-quiet tracking-[0.1em] uppercase">
         {level} · {LEVEL_LABEL[level - 1]}
       </p>
@@ -31,7 +37,7 @@ function HintSlot({ level, content }: { level: number; content?: string }) {
           {content}
         </p>
       )}
-    </li>
+    </motion.li>
   );
 }
 
@@ -190,9 +196,7 @@ export function PracticeSession({
         {Array.from({ length: MAX_LEVEL }).map((_, index) => {
           const issued = session.hints.find((hint) => hint.level === index + 1);
           return (
-            <motion.div key={index} layout transition={reduced ? INSTANT : REORDER}>
-              <HintSlot level={index + 1} content={issued?.content} />
-            </motion.div>
+            <HintSlot key={index} level={index + 1} content={issued?.content} />
           );
         })}
       </ol>
@@ -210,7 +214,7 @@ export function PracticeSession({
               disabled={pending || locked}
               whileTap={reduced || locked ? undefined : { scale: 0.98 }}
               transition={reduced ? INSTANT : TAP}
-              className="border-quiet/70 t-body-sm hover:bg-surface rounded-[2px] border px-3 py-1.5 disabled:opacity-50"
+              className="border-quiet/70 t-body-sm enabled:hover:bg-paper rounded-[2px] border px-3 py-1.5 disabled:opacity-50"
             >
               {pending
                 ? "Asking…"
@@ -246,7 +250,7 @@ export function PracticeSession({
           type="button"
           onClick={() => void resolve("SOLVED")}
           disabled={busy !== null}
-          className="border-quiet/70 t-body-sm hover:bg-surface rounded-[2px] border px-3 py-1.5 disabled:opacity-50"
+          className="border-quiet/70 t-body-sm enabled:hover:bg-paper rounded-[2px] border px-3 py-1.5 disabled:opacity-50"
         >
           {busy === "SOLVED" ? "Saving…" : "Solved it"}
         </button>
@@ -254,7 +258,7 @@ export function PracticeSession({
           type="button"
           onClick={() => void resolve("ABANDONED")}
           disabled={busy !== null}
-          className="border-quiet/70 t-body-sm text-quiet hover:bg-surface hover:text-ink rounded-[2px] border px-3 py-1.5 disabled:opacity-50"
+          className="border-quiet/70 t-body-sm text-quiet enabled:hover:bg-paper hover:text-ink rounded-[2px] border px-3 py-1.5 disabled:opacity-50"
         >
           {busy === "ABANDONED" ? "Saving…" : "Gave up"}
         </button>

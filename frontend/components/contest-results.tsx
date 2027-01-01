@@ -134,7 +134,7 @@ export function ContestResults({
             type="button"
             onClick={() => void reconcile()}
             disabled={checking}
-            className="border-quiet/70 t-body-sm hover:bg-surface mt-3 rounded-[2px] border px-3 py-1.5 disabled:opacity-50"
+            className="border-quiet/70 t-body-sm enabled:hover:bg-paper mt-3 rounded-[2px] border px-3 py-1.5 disabled:opacity-50"
           >
             {checking ? "Checking…" : "Check my solves"}
           </button>
