@@ -7,6 +7,7 @@ import { FormError, FormField } from "./form-field";
 import { api, ApiError } from "@/lib/api";
 import { absoluteTime, relativeTime } from "@/lib/format";
 import type { IntegrationStatus, LinkedAccount, SyncResult } from "@/lib/types";
+import { useSecondTick } from "@/lib/use-second-tick";
 
 // Syncs are slow and they fail, and this component is designed for that rather than
 // around it. Codeforces holds the connection 13-28s; the LeetCode wrapper runs on a
@@ -109,11 +110,7 @@ export function SyncPanel({
   // Ticks only while a sync is running, so nothing on this page moves when it is idle.
   // The counter is reset in sync() rather than here, because the reset belongs to the
   // event that starts the sync, not to the effect that observes it.
-  useEffect(() => {
-    if (!syncing) return;
-    const timer = setInterval(() => setElapsed((value) => value + 1), 1000);
-    return () => clearInterval(timer);
-  }, [syncing]);
+  useSecondTick((seconds) => setElapsed((value) => value + seconds), syncing);
 
   // POST /sync is synchronous and tells us nothing until it finishes, so GET /status -
   // a cheap read of our own database - is what makes PENDING -> SYNCING -> COMPLETED

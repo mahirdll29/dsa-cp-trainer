@@ -1,11 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { motion } from "motion/react";
 import { api, ApiError } from "@/lib/api";
 import { bandColorClass, formatClock, NO_DATA, providerTag } from "@/lib/format";
 import { INSTANT, REORDER, TAP, useReducedMotion } from "@/lib/motion";
 import type { ActiveSession, HintGate, HintResult } from "@/lib/types";
+import { useSecondTick } from "@/lib/use-second-tick";
 
 // The three ceilings are named to the user. A ladder whose rungs are unlabelled
 // reads as the same hint three times, and the whole point is that they differ.
@@ -84,13 +85,10 @@ export function PracticeSession({
     setUnavailable(null);
   }
 
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setElapsed((value) => value + 1);
-      setCountdown((value) => (value > 0 ? value - 1 : 0));
-    }, 1000);
-    return () => clearInterval(timer);
-  }, []);
+  useSecondTick((seconds) => {
+    setElapsed((value) => value + seconds);
+    setCountdown((value) => Math.max(0, value - seconds));
+  });
 
   const exhausted = gate.state === "EXHAUSTED";
   const locked = gate.state === "COOLDOWN" && countdown > 0;

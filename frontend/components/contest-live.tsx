@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { api, ApiError } from "@/lib/api";
 import { bandColorClass, formatClock, providerTag } from "@/lib/format";
 import type { Contest } from "@/lib/types";
+import { useSecondTick } from "@/lib/use-second-tick";
 
 // The running contest. The countdown here is display only: it is seeded from the
 // server's remainingSeconds on every response and never from endsAt measured against a
@@ -48,12 +49,9 @@ export function ContestLive({
     );
   }
 
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setRemaining((value) => (value > 0 ? value - 1 : 0));
-    }, 1000);
-    return () => clearInterval(timer);
-  }, []);
+  useSecondTick((seconds) =>
+    setRemaining((value) => Math.max(0, value - seconds))
+  );
 
   const expired = remaining === 0;
 
