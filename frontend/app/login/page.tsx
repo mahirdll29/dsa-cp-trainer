@@ -75,7 +75,7 @@ export default function LoginPage() {
           invalid={Boolean(error)}
         />
 
-        <Button type="submit" disabled={submitting} className="mt-2 h-12 rounded-sm text-base">
+        <Button type="submit" disabled={submitting} className="mt-2 h-12 rounded-full text-base">
           {/* The button says what is happening, not "Loading". Sign in ->
               Signing in keeps the same verb through the whole action. */}
           {submitting ? "Signing in…" : "Sign in"}

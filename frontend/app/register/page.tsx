@@ -83,7 +83,7 @@ export default function RegisterPage() {
           disabled={submitting}
         />
 
-        <Button type="submit" disabled={submitting} className="mt-2 h-12 rounded-sm text-base">
+        <Button type="submit" disabled={submitting} className="mt-2 h-12 rounded-full text-base">
           {submitting ? "Creating account…" : "Create account"}
         </Button>
       </form>

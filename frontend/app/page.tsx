@@ -81,7 +81,7 @@ function PricingCards() {
           <li className="flex gap-3"><span aria-hidden="true" className="font-mono text-brand">+</span><span>Premium feature details will be defined later.</span></li>
           <li className="flex gap-3"><span aria-hidden="true" className="font-mono text-brand">+</span><span>No payment or upgrade flow is active yet.</span></li>
         </ul>
-        <Link href="/pricing" className="mt-8 inline-flex min-h-11 items-center justify-center bg-brand px-4 text-sm font-medium text-paper transition-colors hover:brightness-110">Compare plans <span className="ml-2"><Arrow /></span></Link>
+        <Link href="/pricing" className="mt-8 inline-flex min-h-11 items-center justify-center rounded-full bg-brand px-5 text-sm font-medium text-paper transition-colors hover:brightness-110">Compare plans <span className="ml-2"><Arrow /></span></Link>
       </article>
     </div>
   );
@@ -108,7 +108,7 @@ export default function HomePage() {
                 <a className="flex min-h-11 items-center px-3 text-sm text-ink hover:bg-paper" href="#plans">Plans</a>
               </nav>
             </details>
-            <div className="flex shrink-0 items-center gap-1 sm:gap-4"><Link className="min-h-11 whitespace-nowrap px-2 text-sm text-quiet transition-colors hover:text-ink" href="/login">Sign in</Link><Link aria-label="Start training" className="inline-flex min-h-11 items-center gap-1 whitespace-nowrap rounded-sm bg-brand px-3 text-sm font-medium text-paper transition-colors hover:brightness-110 sm:gap-2 sm:px-4" href="/register"><span className="sm:hidden">Start</span><span className="hidden sm:inline">Start training</span><Arrow /></Link></div>
+            <div className="flex shrink-0 items-center gap-1 sm:gap-4"><Link className="inline-flex min-h-11 items-center justify-center whitespace-nowrap px-3 text-sm leading-none text-quiet transition-colors hover:text-ink" href="/login">Sign in</Link><Link aria-label="Start training" className="inline-flex min-h-11 items-center justify-center gap-1 whitespace-nowrap rounded-full bg-brand px-4 text-sm font-medium leading-none text-paper transition-colors hover:brightness-110 sm:gap-2 sm:px-5" href="/register"><span className="sm:hidden">Start</span><span className="hidden sm:inline">Start training</span><Arrow /></Link></div>
           </div>
         </header>
 
@@ -117,7 +117,7 @@ export default function HomePage() {
             <p className="marketing-label">Navigate your way to mastery.</p>
             <h1 className="mt-6 max-w-[11ch] text-5xl font-medium leading-[.98] tracking-[-.065em] sm:text-6xl lg:text-[4.4rem]">Know what to solve next.</h1>
             <p className="mt-6 max-w-xl text-base leading-7 text-quiet sm:text-lg sm:leading-8">AlgoVix is an AI-powered DSA and competitive programming platform. Turn your Codeforces and LeetCode history into a clear picture of your strengths, your gaps, and the next problem worth your time.</p>
-            <div className="mt-8 flex flex-wrap items-center gap-3"><Link href="/register" className="inline-flex min-h-12 items-center gap-2 rounded-sm bg-brand px-5 text-sm font-medium text-paper transition-colors hover:brightness-110">Build your practice loop <Arrow /></Link><a href="#how-it-works" className="inline-flex min-h-12 items-center gap-2 px-3 text-sm text-quiet transition-colors hover:text-ink">See how it works <Arrow diagonal /></a></div>
+            <div className="mt-8 flex flex-wrap items-center gap-3"><Link href="/register" className="inline-flex min-h-12 items-center gap-2 rounded-full bg-brand px-6 text-sm font-medium text-paper transition-colors hover:brightness-110">Build your practice loop <Arrow /></Link><a href="#how-it-works" className="inline-flex min-h-12 items-center gap-2 px-3 text-sm text-quiet transition-colors hover:text-ink">See how it works <Arrow diagonal /></a></div>
             <div className="mt-12 flex flex-wrap gap-x-6 gap-y-2 border-t border-rule/40 pt-5 font-mono text-[10px] uppercase tracking-[.12em] text-quiet/80"><span>Codeforces + LeetCode</span><span>Mastery-aware queue</span><span>AI-assisted hints</span></div>
           </div>
           <div className="rise-in rise-in-delay"><DemoQueue /></div>
@@ -173,7 +173,7 @@ export default function HomePage() {
       </section>
 
       <section className="marketing-dark border-t border-rule/40 py-16 sm:py-20">
-        <div className="site-container flex flex-col gap-8 sm:flex-row sm:items-end sm:justify-between"><div><p className="marketing-label">Make the next session count</p><h2 className="mt-4 max-w-2xl text-3xl font-medium tracking-[-.045em] sm:text-4xl">Build a practice loop you can explain.</h2></div><Link href="/register" className="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-sm bg-brand px-5 text-sm font-medium text-paper transition-colors hover:brightness-110">Create a free account <Arrow /></Link></div>
+        <div className="site-container flex flex-col gap-8 sm:flex-row sm:items-end sm:justify-between"><div><p className="marketing-label">Make the next session count</p><h2 className="mt-4 max-w-2xl text-3xl font-medium tracking-[-.045em] sm:text-4xl">Build a practice loop you can explain.</h2></div><Link href="/register" className="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-full bg-brand px-6 text-sm font-medium text-paper transition-colors hover:brightness-110">Create a free account <Arrow /></Link></div>
       </section>
 
       <footer className="marketing-dark border-t border-rule/40 py-7">

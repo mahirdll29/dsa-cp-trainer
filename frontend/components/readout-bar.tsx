@@ -3,45 +3,7 @@
 import Link from "next/link";
 import { BrandLockup } from "@/components/brand";
 import { usePathname } from "next/navigation";
-import { api, ApiError } from "@/lib/api";
 import { useAuth } from "@/lib/auth-context";
-import { absoluteTime, relativeTime } from "@/lib/format";
-import type { IntegrationStatus } from "@/lib/types";
-import { useIntegrationsVersion } from "@/lib/integrations-context";
-import { useResource } from "@/lib/use-resource";
-import { StatusPill } from "./status-pill";
-
-async function fetchStatus(provider: "codeforces" | "leetcode") {
-  try {
-    return await api<IntegrationStatus>(`/api/integrations/${provider}/status`);
-  } catch (caught) {
-    if (caught instanceof ApiError && caught.status === 404) return null;
-    throw caught;
-  }
-}
-
-function ProviderReadout({
-  tag,
-  status,
-  loading,
-  failed,
-}: {
-  tag: string;
-  status: IntegrationStatus | null;
-  loading: boolean;
-  failed: boolean;
-}) {
-  if (loading) return <span className="t-data-xs text-quiet">{tag} ····</span>;
-  if (!status) return <span className="t-data-xs text-quiet">{tag} {failed ? "status unavailable" : "not linked"}</span>;
-  return (
-    <span className="t-data-xs text-quiet flex items-center gap-2">
-      <span className="text-ink">{tag}</span>
-      <span>{status.handle}</span>
-      <StatusPill status={status.syncStatus} />
-      <span title={absoluteTime(status.lastSyncedAt)}>{relativeTime(status.lastSyncedAt)}</span>
-    </span>
-  );
-}
 
 const links = [
   { href: "/dashboard", label: "Overview" },
@@ -57,9 +19,6 @@ const links = [
 export function ReadoutBar() {
   const { user, signOut } = useAuth();
   const pathname = usePathname();
-  const { version } = useIntegrationsVersion();
-  const codeforces = useResource(() => fetchStatus("codeforces"), version);
-  const leetcode = useResource(() => fetchStatus("leetcode"), version);
 
   const navLink = (href: string, label: string) => {
     const active = pathname === href || (href !== "/dashboard" && pathname.startsWith(`${href}/`));
@@ -86,27 +45,37 @@ export function ReadoutBar() {
           {links.map(({ href, label }) => navLink(href, label))}
         </nav>
 
-        <details className="group ml-auto md:hidden">
-          <summary aria-label="Open product navigation" className="flex size-11 list-none cursor-pointer items-center justify-center rounded-sm border border-rule text-ink [&::-webkit-details-marker]:hidden">
+        <details className="group relative ml-auto md:hidden">
+          <summary aria-label="Open product navigation" className="flex size-11 list-none cursor-pointer items-center justify-center rounded-full border border-rule text-ink transition-colors hover:bg-paper focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand [&::-webkit-details-marker]:hidden">
             <span className="grid gap-1" aria-hidden="true"><span className="h-px w-4 bg-current" /><span className="h-px w-4 bg-current" /><span className="h-px w-4 bg-current" /></span>
           </summary>
-          <nav aria-label="Product" className="absolute inset-x-0 top-full border-b border-rule bg-surface px-4 pb-3 shadow-lg">
+          <nav aria-label="Product" className="absolute right-0 top-full z-40 mt-2 w-56 border border-rule bg-surface px-4 pb-3 shadow-lg">
             {links.map(({ href, label }) => navLink(href, label))}
           </nav>
         </details>
 
-        <div className="ml-auto hidden items-center gap-4 xl:flex">
-          <ProviderReadout tag="CF" status={codeforces.data} loading={codeforces.loading} failed={codeforces.error !== null} />
-          <ProviderReadout tag="LC" status={leetcode.data} loading={leetcode.loading} failed={leetcode.error !== null} />
-        </div>
-        <div className="hidden shrink-0 items-center gap-3 lg:flex">
-          <span className="max-w-40 truncate text-xs text-quiet">{user?.name}</span>
-          <button type="button" onClick={() => void signOut()} className="min-h-11 px-2 text-sm text-quiet transition-colors hover:text-ink">Sign out</button>
-        </div>
-      </div>
-      <div className="flex items-center justify-between border-t border-rule/60 px-4 py-1.5 text-xs text-quiet md:hidden">
-        <span>{pathname === "/dashboard" ? "Overview" : links.find(({ href }) => pathname.startsWith(href))?.label ?? "AlgoVix"}</span>
-        <button type="button" onClick={() => void signOut()} className="min-h-9 px-1">Sign out · {user?.name}</button>
+        <details className="group relative shrink-0">
+          <summary aria-label="Open account menu" className="flex size-11 list-none cursor-pointer items-center justify-center rounded-full border border-rule text-ink transition-colors hover:bg-paper focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand [&::-webkit-details-marker]:hidden">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" className="size-5">
+              <circle cx="12" cy="8" r="3.25" stroke="currentColor" strokeWidth="1.6" />
+              <path d="M5.5 19c.65-3.1 2.8-4.8 6.5-4.8s5.85 1.7 6.5 4.8" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+            </svg>
+          </summary>
+          <div className="absolute right-0 top-full z-40 mt-2 w-64 border border-rule bg-surface p-2 shadow-xl">
+            <div className="border-b border-rule px-3 py-3">
+              <p className="truncate text-sm font-medium text-ink">{user?.name ?? "Your AlgoVix account"}</p>
+              {user?.email && <p className="mt-1 truncate text-xs text-quiet">{user.email}</p>}
+            </div>
+            <nav aria-label="Account" className="grid py-1">
+              <Link href="/dashboard" className="flex min-h-10 items-center rounded-md px-3 text-sm text-quiet transition-colors hover:bg-paper hover:text-ink">Account overview</Link>
+              <Link href="/integrations" className="flex min-h-10 items-center rounded-md px-3 text-sm text-quiet transition-colors hover:bg-paper hover:text-ink">Connected accounts</Link>
+              <Link href="/pricing" className="flex min-h-10 items-center rounded-md px-3 text-sm text-quiet transition-colors hover:bg-paper hover:text-ink">Plan and pricing</Link>
+            </nav>
+            <div className="border-t border-rule pt-1">
+              <button type="button" onClick={() => void signOut()} className="flex min-h-10 w-full items-center rounded-md px-3 text-left text-sm text-quiet transition-colors hover:bg-paper hover:text-ink">Sign out</button>
+            </div>
+          </div>
+        </details>
       </div>
     </header>
   );

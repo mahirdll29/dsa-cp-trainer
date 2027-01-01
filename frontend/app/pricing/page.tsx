@@ -36,7 +36,7 @@ export default function PricingPage() {
         <header className="border-b border-rule bg-surface">
           <div className="mx-auto flex min-h-16 max-w-[100rem] items-center justify-between gap-4 px-4 sm:px-6">
             <BrandLockup />
-            <nav aria-label="Main" className="flex items-center gap-2 sm:gap-4"><Link href="/" className="hidden min-h-11 items-center px-2 text-sm text-quiet hover:text-ink sm:inline-flex">Home</Link><Link href="/login" className="inline-flex min-h-11 items-center px-2 text-sm text-quiet hover:text-ink">Sign in</Link><Link href="/register" className="inline-flex min-h-11 items-center rounded-sm bg-brand px-3 text-sm font-medium text-paper hover:brightness-110 sm:px-4">Start free</Link></nav>
+            <nav aria-label="Main" className="flex items-center gap-2 sm:gap-4"><Link href="/" className="hidden min-h-11 items-center px-2 text-sm text-quiet hover:text-ink sm:inline-flex">Home</Link><Link href="/login" className="inline-flex min-h-11 items-center justify-center px-3 text-sm leading-none text-quiet hover:text-ink">Sign in</Link><Link href="/register" className="inline-flex min-h-11 items-center justify-center rounded-full bg-brand px-5 text-sm font-medium leading-none text-paper hover:brightness-110">Start free</Link></nav>
           </div>
         </header>
       )}
