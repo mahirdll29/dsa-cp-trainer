@@ -45,6 +45,12 @@ export default function ContestPage() {
     [refresh]
   );
 
+  // A check on the results screen changes what the list says about that contest.
+  const back = useCallback(() => {
+    setViewing(null);
+    refresh();
+  }, [refresh]);
+
   const contests = history.data?.contests ?? [];
   const running = active.data?.contest ?? null;
 
@@ -69,7 +75,7 @@ export default function ContestPage() {
         ) : running ? (
           <ContestLive contest={running} onFinished={finished} />
         ) : viewing ? (
-          <ContestResults contestId={viewing} onBack={() => setViewing(null)} />
+          <ContestResults contestId={viewing} onBack={back} />
         ) : (
           <ContestSetup onStarted={refresh} />
         )}

@@ -428,12 +428,24 @@ router.post(
         .json({ error: "Finalize the contest before reconciling" });
     }
 
+    // Only the judges this contest used: no other account's sync can change the answer.
     const accounts = await prisma.linkedAccount.findMany({
-      where: { userId: req.userId },
+      where: {
+        userId: req.userId,
+        provider: { in: contest.problems.map((entry) => entry.problem.provider) },
+      },
       select: { id: true, provider: true, handle: true },
     });
 
+    // Without this, a check that looked at nothing would report every mark as not found.
+    if (accounts.length === 0) {
+      return res.status(409).json({
+        error: "Link the account you solved these on first, then check again",
+      });
+    }
+
     let lockedOut = false;
+    let syncFailed = false;
 
     for (const account of accounts) {
       // A held lock means a sync is already running. Skipping is correct: the contest
@@ -453,6 +465,7 @@ router.post(
       } catch (error) {
         // A provider failure never fails this request. The contest is already over and
         // nothing the user did is at stake.
+        syncFailed = true;
         await failSync(account.id);
         console.error(
           `[contest] reconcile sync failed for ${account.provider} ${account.handle}:`,
@@ -486,9 +499,10 @@ router.post(
       });
     }
 
-    // A lock we could not take means the data may still be stale, so this pass does not
-    // get to claim it ran. Null keeps the results honest and the user can retry.
-    const reconciledAt = lockedOut ? null : new Date();
+    // A lock we could not take, or a sync that failed, means the data may still be stale,
+    // so this pass does not get to claim it ran. Null keeps the results honest and the
+    // user can retry.
+    const reconciledAt = lockedOut || syncFailed ? null : new Date();
     if (reconciledAt) {
       await prisma.contestSession.update({
         where: { id: contest.id },
@@ -509,6 +523,7 @@ router.post(
       contest: presentContest(fresh),
       confirmed: solves.length,
       syncSkipped: lockedOut,
+      syncFailed,
     });
   })
 );

@@ -63,7 +63,9 @@ export function ContestResults({
       setNote(
         result.syncSkipped
           ? "A sync was already running, so nothing was re-checked. Try again in a moment."
-          : `Checked. ${result.confirmed} of ${result.contest.problems.length} confirmed.`
+          : result.syncFailed
+            ? "A sync failed, so your marks could not all be checked. Try again later."
+            : `Checked. ${result.confirmed} of ${result.contest.problems.length} confirmed.`
       );
       setVersion((value) => value + 1);
     } catch (caught) {
