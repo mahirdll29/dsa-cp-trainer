@@ -153,9 +153,10 @@ frontend/app
 cd backend && npm test
 ```
 
-160 Vitest tests over the pure functions: the mastery formula and its thresholds, the revision
-ladder, the analytics gap and streak rules, the hint cooldown gate, URL parsing, the similarity
-weighting, and the provider mappings. About a second to run, since none of them touch a database.
+166 Vitest tests over the pure functions: the mastery formula and its thresholds, the revision
+ladder, the analytics gap and streak rules, the hint cooldown gate, the stale-sync rule, URL
+parsing, the similarity weighting, and the provider mappings. About a second to run, since none of
+them touch a database.
 
 Routes, queries and provider calls aren't tested and aren't meant to be. They fail loudly. The
 functions above fail silently, which is why they're the ones with tests.

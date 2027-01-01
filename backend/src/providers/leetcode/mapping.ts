@@ -71,3 +71,19 @@ export function aggregateSubmissions(
     a.externalId.localeCompare(b.externalId)
   );
 }
+
+// The API only returns the 20 latest accepts, so a re-solve arrives without the original.
+// Taking its date would move the first solve and break the streak that day was part of.
+export function mergeSolve(
+  existing: { solvedAt: Date | null; lastAttemptedAt: Date },
+  solvedAt: Date
+): { solvedAt: Date; lastAttemptedAt: Date } {
+  return {
+    solvedAt:
+      existing.solvedAt !== null && existing.solvedAt < solvedAt
+        ? existing.solvedAt
+        : solvedAt,
+    lastAttemptedAt:
+      existing.lastAttemptedAt > solvedAt ? existing.lastAttemptedAt : solvedAt,
+  };
+}

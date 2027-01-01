@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import {
   aggregateSubmissions,
   difficultyToBand,
+  mergeSolve,
   toExternalId,
   toProblemUrl,
 } from "./mapping";
@@ -83,5 +84,32 @@ describe("aggregateSubmissions", () => {
       "longest-substring",
       "two-sum",
     ]);
+  });
+});
+
+describe("mergeSolve", () => {
+  const march = new Date("2026-03-02T10:00:00Z");
+  const june = new Date("2026-06-02T10:00:00Z");
+
+  it("keeps the first solve when a problem is solved again", () => {
+    // By June the original has left the 20-row window, so only the re-solve comes back.
+    expect(mergeSolve({ solvedAt: march, lastAttemptedAt: march }, june)).toEqual({
+      solvedAt: march,
+      lastAttemptedAt: june,
+    });
+  });
+
+  it("moves the first solve back when an earlier one turns up", () => {
+    expect(mergeSolve({ solvedAt: june, lastAttemptedAt: june }, march)).toEqual({
+      solvedAt: march,
+      lastAttemptedAt: june,
+    });
+  });
+
+  it("dates a problem that was only attempted until now", () => {
+    expect(mergeSolve({ solvedAt: null, lastAttemptedAt: march }, june)).toEqual({
+      solvedAt: june,
+      lastAttemptedAt: june,
+    });
   });
 });

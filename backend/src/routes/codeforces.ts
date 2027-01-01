@@ -2,7 +2,12 @@ import { Prisma, Provider } from "@prisma/client";
 import { Router } from "express";
 import { asyncHandler } from "../lib/asyncHandler";
 import prisma from "../lib/prisma";
-import { acquireSyncLock, completeSync, failSync } from "../lib/syncLock";
+import {
+  acquireSyncLock,
+  completeSync,
+  failSync,
+  reportedSyncStatus,
+} from "../lib/syncLock";
 import { requireAuth } from "../middleware/requireAuth";
 import { CodeforcesError, getUserInfo } from "../providers/codeforces/client";
 import {
@@ -192,7 +197,12 @@ router.get(
           provider: Provider.CODEFORCES,
         },
       },
-      select: { handle: true, syncStatus: true, lastSyncedAt: true },
+      select: {
+        handle: true,
+        syncStatus: true,
+        lastSyncedAt: true,
+        updatedAt: true,
+      },
     });
 
     if (!account) {
@@ -201,7 +211,11 @@ router.get(
         .json({ error: "No Codeforces account is linked" });
     }
 
-    return res.json(account);
+    return res.json({
+      handle: account.handle,
+      syncStatus: reportedSyncStatus(account),
+      lastSyncedAt: account.lastSyncedAt,
+    });
   })
 );
 

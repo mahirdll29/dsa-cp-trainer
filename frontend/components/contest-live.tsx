@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { api, ApiError } from "@/lib/api";
 import { bandColorClass, formatClock, providerTag } from "@/lib/format";
 import type { Contest } from "@/lib/types";
+import { useSecondTick } from "@/lib/use-second-tick";
 
 // The running contest. The countdown here is display only: it is seeded from the
 // server's remainingSeconds on every response and never from endsAt measured against a
@@ -48,12 +49,9 @@ export function ContestLive({
     );
   }
 
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setRemaining((value) => (value > 0 ? value - 1 : 0));
-    }, 1000);
-    return () => clearInterval(timer);
-  }, []);
+  useSecondTick((seconds) =>
+    setRemaining((value) => Math.max(0, value - seconds))
+  );
 
   const expired = remaining === 0;
 
@@ -131,10 +129,10 @@ export function ContestLive({
   return (
     <section className="panel p-5" aria-labelledby="contest-heading">
       <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
-        <div>
+        <div className="min-w-0 flex-1">
           <p className="t-eyebrow">In contest</p>
-          <h2 id="contest-heading" className="t-display mt-1">
-            {contest.durationMinutes} minutes · {contest.problems.length} problems
+          <h2 id="contest-heading" className="t-display mt-1 text-balance">
+            {contest.durationMinutes} minutes&nbsp;· {contest.problems.length} problems
           </h2>
           <p className="t-data-xs text-quiet mt-1">
             {solvedCount} of {contest.problems.length} marked solved
@@ -213,7 +211,7 @@ export function ContestLive({
                     className={`t-body-sm shrink-0 rounded-[2px] border px-3 py-1.5 disabled:opacity-50 ${
                       isClaimed
                         ? "border-surplus text-surplus"
-                        : "border-quiet/70 text-quiet hover:bg-surface hover:text-ink"
+                        : "border-quiet/70 text-quiet enabled:hover:bg-paper hover:text-ink"
                     }`}
                   >
                     {isClaimed ? "Solved" : "Mark solved"}
@@ -235,7 +233,7 @@ export function ContestLive({
             type="button"
             onClick={() => void finish()}
             disabled={busy}
-            className="border-quiet/70 t-body-sm text-quiet hover:bg-surface hover:text-ink rounded-[2px] border px-3 py-1.5 disabled:opacity-50"
+            className="border-quiet/70 t-body-sm text-quiet enabled:hover:bg-paper hover:text-ink rounded-[2px] border px-3 py-1.5 disabled:opacity-50"
           >
             {busy ? "Ending…" : "End contest early"}
           </button>

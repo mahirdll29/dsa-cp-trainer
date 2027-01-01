@@ -1,11 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { motion } from "motion/react";
 import { api, ApiError } from "@/lib/api";
 import { bandColorClass, formatClock, NO_DATA, providerTag } from "@/lib/format";
 import { INSTANT, REORDER, TAP, useReducedMotion } from "@/lib/motion";
 import type { ActiveSession, HintGate, HintResult } from "@/lib/types";
+import { useSecondTick } from "@/lib/use-second-tick";
 
 // The three ceilings are named to the user. A ladder whose rungs are unlabelled
 // reads as the same hint three times, and the whole point is that they differ.
@@ -14,8 +15,14 @@ const LEVEL_LABEL = ["Orientation", "Technique", "Construction"];
 const MAX_LEVEL = 3;
 
 function HintSlot({ level, content }: { level: number; content?: string }) {
+  const reduced = useReducedMotion();
+
   return (
-    <li className="border-rule border-b py-4 last:border-b-0">
+    <motion.li
+      layout
+      transition={reduced ? INSTANT : REORDER}
+      className="border-rule border-b py-4 last:border-b-0"
+    >
       <p className="t-data-xs text-quiet tracking-[0.1em] uppercase">
         {level} · {LEVEL_LABEL[level - 1]}
       </p>
@@ -31,7 +38,7 @@ function HintSlot({ level, content }: { level: number; content?: string }) {
           {content}
         </p>
       )}
-    </li>
+    </motion.li>
   );
 }
 
@@ -78,13 +85,10 @@ export function PracticeSession({
     setUnavailable(null);
   }
 
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setElapsed((value) => value + 1);
-      setCountdown((value) => (value > 0 ? value - 1 : 0));
-    }, 1000);
-    return () => clearInterval(timer);
-  }, []);
+  useSecondTick((seconds) => {
+    setElapsed((value) => value + seconds);
+    setCountdown((value) => Math.max(0, value - seconds));
+  });
 
   const exhausted = gate.state === "EXHAUSTED";
   const locked = gate.state === "COOLDOWN" && countdown > 0;
@@ -151,7 +155,7 @@ export function PracticeSession({
   return (
     <section className="panel p-5" aria-labelledby="session-heading">
       <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
-        <div className="min-w-0">
+        <div className="min-w-0 flex-1">
           <p className="t-eyebrow">In session</p>
           <h2 id="session-heading" className="t-display mt-1 min-w-0">
             <a
@@ -190,9 +194,7 @@ export function PracticeSession({
         {Array.from({ length: MAX_LEVEL }).map((_, index) => {
           const issued = session.hints.find((hint) => hint.level === index + 1);
           return (
-            <motion.div key={index} layout transition={reduced ? INSTANT : REORDER}>
-              <HintSlot level={index + 1} content={issued?.content} />
-            </motion.div>
+            <HintSlot key={index} level={index + 1} content={issued?.content} />
           );
         })}
       </ol>
@@ -210,7 +212,7 @@ export function PracticeSession({
               disabled={pending || locked}
               whileTap={reduced || locked ? undefined : { scale: 0.98 }}
               transition={reduced ? INSTANT : TAP}
-              className="border-quiet/70 t-body-sm hover:bg-surface rounded-[2px] border px-3 py-1.5 disabled:opacity-50"
+              className="border-quiet/70 t-body-sm enabled:hover:bg-paper rounded-[2px] border px-3 py-1.5 disabled:opacity-50"
             >
               {pending
                 ? "Asking…"
@@ -246,7 +248,7 @@ export function PracticeSession({
           type="button"
           onClick={() => void resolve("SOLVED")}
           disabled={busy !== null}
-          className="border-quiet/70 t-body-sm hover:bg-surface rounded-[2px] border px-3 py-1.5 disabled:opacity-50"
+          className="border-quiet/70 t-body-sm enabled:hover:bg-paper rounded-[2px] border px-3 py-1.5 disabled:opacity-50"
         >
           {busy === "SOLVED" ? "Saving…" : "Solved it"}
         </button>
@@ -254,7 +256,7 @@ export function PracticeSession({
           type="button"
           onClick={() => void resolve("ABANDONED")}
           disabled={busy !== null}
-          className="border-quiet/70 t-body-sm text-quiet hover:bg-surface hover:text-ink rounded-[2px] border px-3 py-1.5 disabled:opacity-50"
+          className="border-quiet/70 t-body-sm text-quiet enabled:hover:bg-paper hover:text-ink rounded-[2px] border px-3 py-1.5 disabled:opacity-50"
         >
           {busy === "ABANDONED" ? "Saving…" : "Gave up"}
         </button>

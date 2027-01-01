@@ -2,7 +2,12 @@ import { Prisma, Provider } from "@prisma/client";
 import { Router } from "express";
 import { asyncHandler } from "../lib/asyncHandler";
 import prisma from "../lib/prisma";
-import { acquireSyncLock, completeSync, failSync } from "../lib/syncLock";
+import {
+  acquireSyncLock,
+  completeSync,
+  failSync,
+  reportedSyncStatus,
+} from "../lib/syncLock";
 import { requireAuth } from "../middleware/requireAuth";
 import { LeetcodeError, getProfile } from "../providers/leetcode/client";
 import {
@@ -185,14 +190,23 @@ router.get(
       where: {
         userId_provider: { userId: req.userId, provider: Provider.LEETCODE },
       },
-      select: { handle: true, syncStatus: true, lastSyncedAt: true },
+      select: {
+        handle: true,
+        syncStatus: true,
+        lastSyncedAt: true,
+        updatedAt: true,
+      },
     });
 
     if (!account) {
       return res.status(404).json({ error: "No LeetCode account is linked" });
     }
 
-    return res.json(account);
+    return res.json({
+      handle: account.handle,
+      syncStatus: reportedSyncStatus(account),
+      lastSyncedAt: account.lastSyncedAt,
+    });
   })
 );
 

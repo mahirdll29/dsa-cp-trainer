@@ -22,10 +22,10 @@ export function AuthShell({
     <main className="grid min-h-svh grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)]">
       {/* --- the plate --- */}
       <section
-        className="border-rule bg-surface hidden items-center justify-center border-r p-10 lg:flex"
+        className="border-rule bg-surface hidden items-center justify-center border-r p-6 lg:flex"
         aria-label="Plate I — The Spread"
       >
-        <Plate className="max-h-[88svh] w-full max-w-[34rem]" />
+        <Plate className="max-h-[calc(100svh-3rem)] w-full max-w-[44rem]" />
       </section>
 
       {/* --- the form --- */}

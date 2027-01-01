@@ -352,4 +352,6 @@ export type ReconcileResult = {
   // True when a sync was already running and was skipped, which is why reconciledAt can
   // come back still null from a successful call.
   syncSkipped: boolean;
+  // True when a provider could not be read, which leaves reconciledAt null the same way.
+  syncFailed: boolean;
 };

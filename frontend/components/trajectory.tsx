@@ -20,16 +20,17 @@ const WEAK_THRESHOLD = 0.6; // engine/mastery.ts — mirrored for display only
 const SPARK_W = 300;
 const SPARK_H = 34;
 
-const COL_LABEL = "26%";
-const COL_TRACK = "44%";
+// Variables for the same reason the Spread uses them: a phone needs wider labels.
+const COLUMNS =
+  "[--label:41%] [--track:28%] [--score:17%] sm:[--label:26%] sm:[--track:44%] sm:[--score:16%]";
 
 function Columns() {
   return (
     <colgroup>
-      <col style={{ width: COL_LABEL }} />
-      <col style={{ width: COL_TRACK }} />
-      <col style={{ width: "16%" }} />
-      <col style={{ width: "14%" }} />
+      <col style={{ width: "var(--label)" }} />
+      <col style={{ width: "var(--track)" }} />
+      <col style={{ width: "var(--score)" }} />
+      <col />
     </colgroup>
   );
 }
@@ -151,14 +152,14 @@ function TopicRow({ topic }: { topic: TrajectoryTopic }) {
     <tr className="border-rule border-b last:border-b-0">
       <th
         scope="row"
-        className="t-body-sm text-ink truncate py-2 pr-3 text-left font-normal"
+        className="t-body-sm text-ink py-2 pr-3 text-left leading-tight font-normal"
       >
         {topic.name}
       </th>
       <td className="py-2">
         <Sparkline topic={topic} />
       </td>
-      <td className="t-data text-ink py-2 pr-3 text-right tabular-nums">
+      <td className="t-data text-ink py-2 pl-2 text-right tabular-nums sm:pr-3">
         {topic.current ? formatScore(topic.current.masteryScore) : NO_DATA}
       </td>
       <td className="t-data-xs text-quiet py-2 text-right tabular-nums">
@@ -175,7 +176,7 @@ export function TrajectorySeries({ data }: { data: TrajectoryResponse }) {
   const last = data.buckets[data.buckets.length - 1];
 
   return (
-    <section aria-labelledby="series-heading">
+    <section aria-labelledby="series-heading" className={COLUMNS}>
       <div className="mb-3">
         <h2 id="series-heading" className="t-display">
           Per topic
@@ -208,10 +209,7 @@ export function TrajectorySeries({ data }: { data: TrajectoryResponse }) {
         </tbody>
       </table>
 
-      <div
-        className="mt-2 grid items-center"
-        style={{ gridTemplateColumns: `${COL_LABEL} ${COL_TRACK} 1fr` }}
-      >
+      <div className="mt-2 grid grid-cols-[var(--label)_var(--track)_1fr] items-center">
         <div />
         <div className="relative h-4">
           <div className="bg-rule absolute top-0 right-0 left-0 h-px" aria-hidden />
@@ -273,7 +271,8 @@ function StreakReadout({ data }: { data: SummaryResponse }) {
         {streak.current ? "through" : "ended"} {formatDay(streak.lastSolveDay)}
       </p>
       <p className="t-data-xs text-quiet mt-1">
-        as of last sync · {absoluteTime(streak.asOf)}
+        as of last sync ·{" "}
+        <span className="whitespace-nowrap">{absoluteTime(streak.asOf)}</span>
       </p>
     </Readout>
   );
@@ -388,9 +387,9 @@ function MoversReadout({ data }: { data: SummaryResponse }) {
     <Readout label="Moved this week">
       <table className="w-full table-fixed border-collapse">
         <colgroup>
-          <col style={{ width: "38%" }} />
-          <col style={{ width: "44%" }} />
-          <col style={{ width: "18%" }} />
+          <col style={{ width: "48%" }} />
+          <col style={{ width: "32%" }} />
+          <col style={{ width: "20%" }} />
         </colgroup>
         <caption className="sr-only">
           Topics whose mastery score moved most over the last seven days, drawn as
@@ -417,9 +416,13 @@ function MoversReadout({ data }: { data: SummaryResponse }) {
   );
 }
 
+// The two lists need the width; the streak is three short lines and does not.
+export const SUMMARY_COLUMNS =
+  "grid gap-6 md:grid-cols-2 md:[&>div:first-of-type]:col-span-2 lg:grid-cols-[11rem_minmax(0,1.05fr)_minmax(0,1fr)] lg:[&>div:first-of-type]:col-span-1";
+
 export function TrajectorySummary({ data }: { data: SummaryResponse }) {
   return (
-    <section aria-labelledby="summary-heading" className="grid gap-6 sm:grid-cols-3">
+    <section aria-labelledby="summary-heading" className={SUMMARY_COLUMNS}>
       <h2 id="summary-heading" className="sr-only">
         Progress summary
       </h2>

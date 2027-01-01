@@ -7,6 +7,7 @@ import { EmptyState, ErrorState, QueueSkeleton } from "@/components/states";
 import { api, ApiError } from "@/lib/api";
 import {
   bandColorClass,
+  NO_DATA,
   overdueBucket,
   overdueLabel,
   providerTag,
@@ -59,12 +60,12 @@ function RevisionRow({
             different situation from today, and the spacing effect is the reason
             it matters. Colour reinforces the label; it never replaces it. */}
         <span
-          className={`t-data-xs w-24 shrink-0 pt-1 text-right ${urgencyColorClass(urgency)}`}
+          className={`t-data-xs w-full shrink-0 sm:w-24 sm:pt-1 sm:text-right ${urgencyColorClass(urgency)}`}
         >
           {overdueLabel(item.dueAt)}
         </span>
 
-        <div className="min-w-0 flex-1">
+        <div className="min-w-0 basis-full sm:flex-1">
           <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
             <h3 className="t-body min-w-0 font-medium">
               <a
@@ -131,7 +132,7 @@ export default function RevisionPage() {
         more than something never learned.
       </p>
       <p className="t-data-xs text-quiet mt-3 tracking-[0.1em] uppercase">
-        {items.length} due now
+        {revision.data ? `${items.length} due now` : NO_DATA}
       </p>
 
       <div className="mt-6">

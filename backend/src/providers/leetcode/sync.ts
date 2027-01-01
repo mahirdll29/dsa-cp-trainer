@@ -12,6 +12,7 @@ import {
 import {
   aggregateSubmissions,
   difficultyToBand,
+  mergeSolve,
   toExternalId,
   toProblemUrl,
 } from "./mapping";
@@ -510,21 +511,20 @@ export async function syncLeetcodeUser(
       continue;
     }
 
+    const merged = mergeSolve(existing, solve.solvedAt);
+
     // attemptCount is deliberately NOT in this comparison: if a Codeforces import or a
     // future feature ever raised it, re-syncing LeetCode must not stomp it back down to
     // our uninformative 1.
     const changed =
       existing.status !== SolveStatus.SOLVED ||
-      existing.solvedAt?.getTime() !== solve.solvedAt.getTime();
+      existing.solvedAt?.getTime() !== merged.solvedAt.getTime() ||
+      existing.lastAttemptedAt.getTime() !== merged.lastAttemptedAt.getTime();
 
     if (changed) {
       toUpdate.push({
         id: existing.id,
-        data: {
-          status: SolveStatus.SOLVED,
-          solvedAt: solve.solvedAt,
-          lastAttemptedAt: solve.solvedAt,
-        },
+        data: { status: SolveStatus.SOLVED, ...merged },
       });
     }
   }

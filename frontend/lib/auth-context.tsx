@@ -86,11 +86,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     // Deliberately NOT behind requireAuth on the backend, so this works even when the
     // token is already expired. State is cleared whether or not the call succeeds -
     // leaving the user looking signed in after they asked to leave is the worse outcome.
-    try {
-      await api("/api/auth/logout", { method: "POST" });
-    } finally {
-      setState({ status: "anon", user: null });
-    }
+    await api("/api/auth/logout", { method: "POST" }).catch(() => undefined);
+    setState({ status: "anon", user: null });
   }, []);
 
   return (

@@ -5,8 +5,14 @@ import { ContestHistory } from "@/components/contest-history";
 import { ContestLive } from "@/components/contest-live";
 import { ContestResults } from "@/components/contest-results";
 import { ContestSetup } from "@/components/contest-setup";
-import { EmptyState, ErrorState, SessionSkeleton } from "@/components/states";
+import {
+  EmptyState,
+  ErrorState,
+  QueueSkeleton,
+  SessionSkeleton,
+} from "@/components/states";
 import { api } from "@/lib/api";
+import { NO_DATA } from "@/lib/format";
 import type { Contest, ContestSummary } from "@/lib/types";
 import { useResource } from "@/lib/use-resource";
 
@@ -39,6 +45,12 @@ export default function ContestPage() {
     [refresh]
   );
 
+  // A check on the results screen changes what the list says about that contest.
+  const back = useCallback(() => {
+    setViewing(null);
+    refresh();
+  }, [refresh]);
+
   const contests = history.data?.contests ?? [];
   const running = active.data?.contest ?? null;
 
@@ -63,7 +75,7 @@ export default function ContestPage() {
         ) : running ? (
           <ContestLive contest={running} onFinished={finished} />
         ) : viewing ? (
-          <ContestResults contestId={viewing} onBack={() => setViewing(null)} />
+          <ContestResults contestId={viewing} onBack={back} />
         ) : (
           <ContestSetup onStarted={refresh} />
         )}
@@ -73,11 +85,13 @@ export default function ContestPage() {
         <section className="mt-12">
           <h2 className="t-display">Past contests</h2>
           <p className="t-data-xs text-quiet mt-3 tracking-[0.1em] uppercase">
-            {contests.length} recorded
+            {history.data ? `${contests.length} recorded` : NO_DATA}
           </p>
 
           <div className="mt-4">
-            {history.error ? (
+            {history.loading ? (
+              <QueueSkeleton label="Loading your past contests" />
+            ) : history.error ? (
               <ErrorState
                 error={history.error}
                 onRetry={history.reload}
