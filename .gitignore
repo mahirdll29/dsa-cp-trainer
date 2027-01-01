@@ -13,3 +13,7 @@ AGENTS.md
 # Root CLAUDE.md IS tracked. This one is only a pointer to the gitignored AGENTS.md.
 frontend/CLAUDE.md
 tmp-*.ts
+
+# Local visual QA captures and downloaded design references.
+artifacts/
+reference-assets/
