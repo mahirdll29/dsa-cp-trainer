@@ -335,6 +335,20 @@
   color: var(--ink);
 }
 
+.landing-page > section,
+.landing-page > footer {
+  position: relative;
+  z-index: 10;
+}
+
+.landing-page > .marketing-dark {
+  background-color: rgb(9 9 10 / 78%);
+}
+
+.landing-page > .marketing-light {
+  background-color: rgb(244 244 243 / 78%);
+}
+
 @keyframes rise-in {
   from { opacity: 0; transform: translateY(12px); }
   to { opacity: 1; transform: translateY(0); }

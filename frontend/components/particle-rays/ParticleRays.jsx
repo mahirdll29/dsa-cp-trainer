@@ -14,6 +14,7 @@ uniform vec2 scale;
 uniform mat2 rotation;
 uniform float time;
 uniform float reveal;
+uniform float scrollMotion;
 uniform float rays;
 uniform float intensity;
 uniform vec3 tint;
@@ -94,7 +95,7 @@ void main() {
     bend += delta * (.0188 * strength * bow / max(r, .03));
     pulse += strength * attenuation * bell((t - .08) * 8.) * smoothstep(-.06,.04,t);
   }
-  vec2 p = ((point - source - bend) * rotation) / scale;
+  vec2 p = ((point - source - bend - vec2(scrollMotion * .055, scrollMotion * .085)) * rotation) / scale;
   float beam = illumination(p, aperture(p));
   float energy = beam * opening(p.y) * intensity * (1. + .39 * pulse);
   float grain = fract(52.982 * fract(dot(gl_FragCoord.xy, vec2(.06711056,.00583715)))) - .5;
@@ -120,7 +121,6 @@ uniform vec3 dustColor;
 uniform float size;
 uniform vec4 pointer;
 uniform float clock;
-uniform float scrollMotion;
 out vec2 uv;
 out vec4 ink;
 out float focus;
@@ -352,6 +352,10 @@ export default function ParticleRays({
     let clock = 0;
     let scrollMotion = 0;
     let lastScrollY = window.scrollY;
+    let scrollPosition = Math.max(
+      0,
+      Math.min(1, window.scrollY / Math.max(1, document.documentElement.scrollHeight - window.innerHeight))
+    );
     let reveal = current.current.intro && !motion.matches ? 0 : 1;
 
     const ripple = (x, y, strength) => {
@@ -417,11 +421,12 @@ export default function ParticleRays({
       const bind = ({ program, u }) => {
         gl.useProgram(program);
         gl.uniform2f(u.resolution, canvas.width, canvas.height);
-        gl.uniform2f(u.source, s.originX * aspect, 0);
+        gl.uniform2f(u.source, s.originX * aspect, scrollPosition * 0.48);
         gl.uniformMatrix2fv(u.rotation, false, rotation);
         gl.uniform2f(u.scale, width, height);
         gl.uniform1f(u.time, time);
         gl.uniform1f(u.reveal, reveal);
+        gl.uniform1f(u.scrollMotion, scrollMotion);
         gl.uniform1f(u.rays, Math.max(1, s.rayCount));
         gl.uniform1f(u.intensity, Math.max(0, s.intensity));
         gl.uniform3fv(u.tint, s.color);
@@ -516,8 +521,14 @@ export default function ParticleRays({
       const nextScrollY = window.scrollY;
       const delta = nextScrollY - lastScrollY;
       lastScrollY = nextScrollY;
-      if (!motion.matches && Math.abs(delta) > 0) {
-        scrollMotion = Math.max(-1, Math.min(1, scrollMotion + delta / 140));
+      if (!motion.matches) {
+        scrollPosition = Math.max(
+          0,
+          Math.min(1, nextScrollY / Math.max(1, document.documentElement.scrollHeight - window.innerHeight))
+        );
+        if (Math.abs(delta) > 0) {
+          scrollMotion = Math.max(-1, Math.min(1, scrollMotion + delta / 140));
+        }
       }
       leave();
       wake();

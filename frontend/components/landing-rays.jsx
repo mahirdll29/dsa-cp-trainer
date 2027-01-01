@@ -4,11 +4,11 @@ import ParticleRays from "./particle-rays/ParticleRays";
 
 export function LandingRays() {
   return (
-    <div className="pointer-events-none absolute inset-0 z-[1] overflow-hidden" aria-hidden="true">
+    <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden="true">
       <ParticleRays
-        color="#a93b34"
-        particleColor="#c17870"
-        intensity={0.38}
+        color="#b34a42"
+        particleColor="#dc9288"
+        intensity={0.5}
         spread={1.28}
         length={0.92}
         originX={0.72}
@@ -22,7 +22,7 @@ export function LandingRays() {
         rippleStrength={0.16}
         rippleSpeed={0.72}
         intro={false}
-        className="opacity-[.34]"
+        className="opacity-50"
       />
     </div>
   );
