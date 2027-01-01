@@ -57,16 +57,19 @@ function Header({ overview }: { overview: MasteryOverview }) {
 // Four columns, not five: targetBand was cut because at five the track collapsed to
 // ~150px and the bars stopped reading as measurements. The Queue states the same
 // thing far more concretely by naming an actual problem at an actual rating.
-const COL_LABEL = "30%";
-const COL_TRACK = "44%";
+//
+// Held in variables because a phone needs a wider label column than 30%, or the longer
+// topic names run over the bars. The skeleton reads the same ones.
+export const SPREAD_COLUMNS =
+  "[--label:44%] [--track:28%] [--score:15%] sm:[--label:30%] sm:[--track:44%] sm:[--score:14%]";
 
 function Columns() {
   return (
     <colgroup>
-      <col style={{ width: COL_LABEL }} />
-      <col style={{ width: COL_TRACK }} />
-      <col style={{ width: "14%" }} />
-      <col style={{ width: "12%" }} />
+      <col style={{ width: "var(--label)" }} />
+      <col style={{ width: "var(--track)" }} />
+      <col style={{ width: "var(--score)" }} />
+      <col />
     </colgroup>
   );
 }
@@ -92,7 +95,7 @@ function MeasuredRow({
     <tr className="hover:bg-paper/60 group">
       <th
         scope="row"
-        className="t-data py-[3px] pr-3 text-right font-normal whitespace-nowrap"
+        className="t-body-sm py-[3px] pr-2 text-right leading-snug font-normal whitespace-nowrap sm:pr-3"
       >
         <span className="text-ink">{topic.name}</span>
       </th>
@@ -125,14 +128,14 @@ function MeasuredRow({
         </div>
       </td>
 
-      <td className="t-data-xs text-quiet py-[3px] pl-3 text-right whitespace-nowrap">
+      <td className="t-data-xs text-quiet py-[3px] pl-2 text-right whitespace-nowrap sm:pl-3">
         {formatScore(topic.masteryScore)}
       </td>
       {/* The evidence behind the score, and the reason "weak" is never
           misread. Recursion sits at 0.5333 on a PERFECT 2/2 record — not a
           failure, just two data points. Printing 2/2 beside the score is what
           makes that legible without a footnote. */}
-      <td className="t-data-xs text-quiet py-[3px] pl-3 text-right whitespace-nowrap">
+      <td className="t-data-xs text-quiet py-[3px] pl-2 text-right whitespace-nowrap sm:pl-3">
         {formatEvidence(topic.solvedCount, topic.attemptedCount)}
       </td>
     </tr>
@@ -144,7 +147,7 @@ function UnknownRow({ topic }: { topic: UnknownTopicView }) {
     <tr>
       <th
         scope="row"
-        className="t-data text-quiet py-[3px] pr-3 text-right font-normal whitespace-nowrap"
+        className="t-body-sm text-quiet py-[3px] pr-2 text-right leading-snug font-normal whitespace-nowrap sm:pr-3"
       >
         {topic.name}
       </th>
@@ -187,7 +190,7 @@ export function Spread({ overview }: { overview: MasteryOverview }) {
   const measured = [...overview.weak, ...[...overview.strong].reverse()];
 
   return (
-    <section aria-labelledby="spread-heading">
+    <section aria-labelledby="spread-heading" className={SPREAD_COLUMNS}>
       <div id="spread-heading">
         <Header overview={overview} />
       </div>
@@ -224,8 +227,7 @@ export function Spread({ overview }: { overview: MasteryOverview }) {
           Hidden when nothing is measured: there is no scale to calibrate, and
           an axis under an empty block would imply the empty block is on it. */}
       <div
-        className="mt-2 grid items-center"
-        style={{ gridTemplateColumns: `${COL_LABEL} ${COL_TRACK} 1fr` }}
+        className="mt-2 grid grid-cols-[var(--label)_var(--track)_1fr] items-center"
         hidden={measured.length === 0}
       >
         <div />

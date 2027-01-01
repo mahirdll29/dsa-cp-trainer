@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { ApiError } from "@/lib/api";
+import { SPREAD_COLUMNS } from "./spread";
 
 // The loading, error and empty states, shared by every page.
 
@@ -9,11 +10,11 @@ import { ApiError } from "@/lib/api";
 // does not jump when content arrives.
 export function SpreadSkeleton() {
   return (
-    <div aria-busy="true" aria-live="polite">
+    <div aria-busy="true" aria-live="polite" className={SPREAD_COLUMNS}>
       <span className="sr-only">Loading your topic profile</span>
       <div className="bg-quiet/15 h-6 w-40 rounded-[2px]" />
       <div className="bg-quiet/10 mt-2 h-4 w-64 rounded-[2px]" />
-      <div className="mt-6 grid grid-cols-[30%_40%_auto]">
+      <div className="mt-6 grid grid-cols-[var(--label)_var(--track)_1fr]">
         <div />
         <div className="relative">
           <div className="bg-quiet/40 absolute inset-y-0 left-1/2 w-px" aria-hidden />

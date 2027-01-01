@@ -1,6 +1,10 @@
 "use client";
 
-import { TrajectorySeries, TrajectorySummary } from "@/components/trajectory";
+import {
+  SUMMARY_COLUMNS,
+  TrajectorySeries,
+  TrajectorySummary,
+} from "@/components/trajectory";
 import { EmptyState, ErrorState, SpreadSkeleton } from "@/components/states";
 import { api } from "@/lib/api";
 import { useResource } from "@/lib/use-resource";
@@ -43,7 +47,7 @@ export default function TrajectoryPage() {
 
       <div className="mt-8">
         {summary.loading ? (
-          <div className="grid gap-6 sm:grid-cols-3">
+          <div className={SUMMARY_COLUMNS}>
             <div className="border-rule h-24 border-t pt-3">
               <div className="bg-quiet/15 h-3 w-24 rounded-[2px]" />
             </div>
