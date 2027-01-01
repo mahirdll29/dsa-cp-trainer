@@ -4,8 +4,14 @@ import { useState } from "react";
 import { PracticeHistory } from "@/components/practice-history";
 import { PracticeSession } from "@/components/practice-session";
 import { PracticeStart } from "@/components/practice-start";
-import { EmptyState, ErrorState, SessionSkeleton } from "@/components/states";
+import {
+  EmptyState,
+  ErrorState,
+  QueueSkeleton,
+  SessionSkeleton,
+} from "@/components/states";
 import { api } from "@/lib/api";
+import { NO_DATA } from "@/lib/format";
 import type { ActiveSession, SessionSummary } from "@/lib/types";
 import { useResource } from "@/lib/use-resource";
 
@@ -58,11 +64,13 @@ export default function PracticePage() {
       <section className="mt-12">
         <h2 className="t-display">Past sessions</h2>
         <p className="t-data-xs text-quiet mt-3 tracking-[0.1em] uppercase">
-          {sessions.length} recorded
+          {history.data ? `${sessions.length} recorded` : NO_DATA}
         </p>
 
         <div className="mt-4">
-          {history.error ? (
+          {history.loading ? (
+            <QueueSkeleton label="Loading your past sessions" />
+          ) : history.error ? (
             <ErrorState
               error={history.error}
               onRetry={history.reload}

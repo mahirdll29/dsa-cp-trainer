@@ -7,6 +7,7 @@ import { EmptyState, ErrorState, QueueSkeleton } from "@/components/states";
 import { api, ApiError } from "@/lib/api";
 import {
   bandColorClass,
+  NO_DATA,
   overdueBucket,
   overdueLabel,
   providerTag,
@@ -131,7 +132,7 @@ export default function RevisionPage() {
         more than something never learned.
       </p>
       <p className="t-data-xs text-quiet mt-3 tracking-[0.1em] uppercase">
-        {items.length} due now
+        {revision.data ? `${items.length} due now` : NO_DATA}
       </p>
 
       <div className="mt-6">

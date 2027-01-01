@@ -30,10 +30,12 @@ function ProviderReadout({
   tag,
   status,
   loading,
+  failed,
 }: {
   tag: string;
   status: IntegrationStatus | null;
   loading: boolean;
+  failed: boolean;
 }) {
   if (loading) {
     return (
@@ -46,7 +48,7 @@ function ProviderReadout({
   if (!status) {
     return (
       <span className="t-data-xs text-quiet">
-        {tag} not linked
+        {tag} {failed ? "status unavailable" : "not linked"}
       </span>
     );
   }
@@ -119,11 +121,13 @@ export function ReadoutBar() {
               tag="CF"
               status={codeforces.data}
               loading={codeforces.loading}
+              failed={codeforces.error !== null}
             />
             <ProviderReadout
               tag="LC"
               status={leetcode.data}
               loading={leetcode.loading}
+              failed={leetcode.error !== null}
             />
           </div>
 
