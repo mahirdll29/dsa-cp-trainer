@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { BrandLockup } from "@/components/brand";
+import { LandingRays } from "@/components/landing-rays";
 
 function Arrow({ diagonal = false }: { diagonal?: boolean }) {
   return (
@@ -92,6 +93,7 @@ export default function HomePage() {
     <main>
       <section className="marketing-dark relative overflow-hidden">
         <div className="marketing-grid pointer-events-none absolute inset-0" />
+        <LandingRays />
         <header className="relative z-30 border-b border-rule/40">
           <div className="site-container flex min-h-16 items-center justify-between gap-3 sm:gap-5">
             <BrandLockup />
