@@ -96,6 +96,7 @@ export type IntegrationStatus = {
   handle: string;
   syncStatus: SyncStatus;
   lastSyncedAt: string | null;
+  nextAutoSyncAt?: string | null;
 };
 
 export type LinkedAccount = {

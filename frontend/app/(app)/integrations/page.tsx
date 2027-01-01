@@ -17,9 +17,9 @@ export default function IntegrationsPage() {
     <main className="mx-auto w-full max-w-4xl flex-1 px-4 py-8 sm:px-6">
       <h1 className="t-display">Accounts</h1>
       <p className="t-body-sm text-quiet mt-1 max-w-prose">
-        Link a judge to import your solve history. Imports run when you ask for
-        them, never in the background, so what you see is always as fresh as your
-        last sync.
+        Link a judge to import your solve history. Linked accounts sync
+        automatically every 12 hours, and you can start a manual sync whenever
+        you want.
       </p>
 
       <div className="mt-6 grid gap-4">

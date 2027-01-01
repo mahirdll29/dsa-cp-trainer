@@ -206,7 +206,7 @@ export function SyncPanel({
         /* ---------- NOT LINKED ---------- */
         <div className="mt-4 grid max-w-md gap-3">
           <p className="t-body-sm text-quiet">
-            Not linked. {meta.note ?? "Your solve history is imported on demand, never in the background."}
+            Not linked. {meta.note ?? "Link an account to turn on automatic syncs every 12 hours. You can also sync manually at any time."}
           </p>
           <FormError message={error} />
           <FormField

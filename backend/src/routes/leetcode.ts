@@ -1,6 +1,7 @@
 import { Prisma, Provider } from "@prisma/client";
 import { Router } from "express";
 import { asyncHandler } from "../lib/asyncHandler";
+import { AUTO_SYNC_INTERVAL_MS } from "../lib/autoSync";
 import prisma from "../lib/prisma";
 import {
   acquireSyncLock,
@@ -202,10 +203,16 @@ router.get(
       return res.status(404).json({ error: "No LeetCode account is linked" });
     }
 
+    const syncStatus = reportedSyncStatus(account);
     return res.json({
       handle: account.handle,
-      syncStatus: reportedSyncStatus(account),
+      syncStatus,
       lastSyncedAt: account.lastSyncedAt,
+      nextAutoSyncAt: account.syncStatus === "SYNCING"
+        ? null
+        : syncStatus === "PENDING"
+          ? new Date().toISOString()
+          : new Date(account.updatedAt.getTime() + AUTO_SYNC_INTERVAL_MS).toISOString(),
     });
   })
 );

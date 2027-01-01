@@ -20,7 +20,7 @@ here, but it only writes hints and explanations on top of decisions that were al
 
 ## Features
 
-- Link a Codeforces handle or a LeetCode username and import your submission history
+- Link a Codeforces handle or a LeetCode username and import your submission history; linked accounts sync automatically every 12 hours
 - Per-topic mastery scores derived from what you've solved and what you've only attempted
 - A ranked list of what to solve next, each item carrying the reason it was picked
 - Spaced repetition on solved problems (1, 3, 7, 14, 30 day ladder)

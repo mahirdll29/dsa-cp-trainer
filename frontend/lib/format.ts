@@ -24,8 +24,8 @@ const MINUTE = 60_000;
 const HOUR = 60 * MINUTE;
 const DAY = 24 * HOUR;
 
-// Deliberately coarse: a precise "2h 14m ago" implies a freshness guarantee that an
-// on-demand import does not have.
+// Deliberately coarse: small differences in provider completion time do not need a
+// precise minute-by-minute label.
 export function relativeTime(iso: string | null, now: number = Date.now()): string {
   if (!iso) return "never";
   const then = new Date(iso).getTime();

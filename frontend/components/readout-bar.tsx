@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { BrandLockup } from "@/components/brand";
 import { usePathname } from "next/navigation";
-import { useAuth } from "@/lib/auth-context";
 
 const links = [
   { href: "/dashboard", label: "Overview" },
@@ -17,7 +16,6 @@ const links = [
 ];
 
 export function ReadoutBar() {
-  const { user, signOut } = useAuth();
   const pathname = usePathname();
 
   const navLink = (href: string, label: string) => {
@@ -54,28 +52,17 @@ export function ReadoutBar() {
           </nav>
         </details>
 
-        <details className="group relative shrink-0">
-          <summary aria-label="Open account menu" className="flex size-11 list-none cursor-pointer items-center justify-center rounded-full border border-rule text-ink transition-colors hover:bg-paper focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand [&::-webkit-details-marker]:hidden">
+        <Link
+          href="/account"
+          aria-label="My account overview"
+          aria-current={pathname === "/account" ? "page" : undefined}
+          className={`flex size-11 shrink-0 items-center justify-center rounded-full border text-ink transition-colors hover:bg-paper focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand ${pathname === "/account" ? "border-brand" : "border-rule"}`}
+        >
             <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" className="size-5">
               <circle cx="12" cy="8" r="3.25" stroke="currentColor" strokeWidth="1.6" />
               <path d="M5.5 19c.65-3.1 2.8-4.8 6.5-4.8s5.85 1.7 6.5 4.8" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
             </svg>
-          </summary>
-          <div className="absolute right-0 top-full z-40 mt-2 w-64 border border-rule bg-surface p-2 shadow-xl">
-            <div className="border-b border-rule px-3 py-3">
-              <p className="truncate text-sm font-medium text-ink">{user?.name ?? "Your AlgoVix account"}</p>
-              {user?.email && <p className="mt-1 truncate text-xs text-quiet">{user.email}</p>}
-            </div>
-            <nav aria-label="Account" className="grid py-1">
-              <Link href="/dashboard" className="flex min-h-10 items-center rounded-md px-3 text-sm text-quiet transition-colors hover:bg-paper hover:text-ink">Account overview</Link>
-              <Link href="/integrations" className="flex min-h-10 items-center rounded-md px-3 text-sm text-quiet transition-colors hover:bg-paper hover:text-ink">Connected accounts</Link>
-              <Link href="/pricing" className="flex min-h-10 items-center rounded-md px-3 text-sm text-quiet transition-colors hover:bg-paper hover:text-ink">Plan and pricing</Link>
-            </nav>
-            <div className="border-t border-rule pt-1">
-              <button type="button" onClick={() => void signOut()} className="flex min-h-10 w-full items-center rounded-md px-3 text-left text-sm text-quiet transition-colors hover:bg-paper hover:text-ink">Sign out</button>
-            </div>
-          </div>
-        </details>
+        </Link>
       </div>
     </header>
   );
