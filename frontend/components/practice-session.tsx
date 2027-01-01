@@ -151,7 +151,7 @@ export function PracticeSession({
   return (
     <section className="panel p-5" aria-labelledby="session-heading">
       <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
-        <div className="min-w-0">
+        <div className="min-w-0 flex-1">
           <p className="t-eyebrow">In session</p>
           <h2 id="session-heading" className="t-display mt-1 min-w-0">
             <a

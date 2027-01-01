@@ -97,12 +97,12 @@ export function ContestResults({
   return (
     <section className="panel p-5" aria-labelledby="results-heading">
       <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
-        <div>
+        <div className="min-w-0 flex-1">
           <p className="t-eyebrow">
             {contest.status === "ABANDONED" ? "Ended early" : "Finished"}
           </p>
-          <h2 id="results-heading" className="t-display mt-1">
-            {contest.durationMinutes} minutes · {contest.problems.length} problems
+          <h2 id="results-heading" className="t-display mt-1 text-balance">
+            {contest.durationMinutes} minutes&nbsp;· {contest.problems.length} problems
           </h2>
           <p className="t-data-xs text-quiet mt-1">
             {absoluteTime(contest.startedAt)}
@@ -202,7 +202,7 @@ export function ContestResults({
                 </div>
 
                 <span
-                  className={`t-data-xs w-32 shrink-0 pt-1 text-right ${state.className}`}
+                  className={`t-data-xs shrink-0 pt-1 text-right sm:w-32 ${state.className}`}
                 >
                   {state.label}
                 </span>

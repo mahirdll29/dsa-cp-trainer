@@ -131,10 +131,10 @@ export function ContestLive({
   return (
     <section className="panel p-5" aria-labelledby="contest-heading">
       <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
-        <div>
+        <div className="min-w-0 flex-1">
           <p className="t-eyebrow">In contest</p>
-          <h2 id="contest-heading" className="t-display mt-1">
-            {contest.durationMinutes} minutes · {contest.problems.length} problems
+          <h2 id="contest-heading" className="t-display mt-1 text-balance">
+            {contest.durationMinutes} minutes&nbsp;· {contest.problems.length} problems
           </h2>
           <p className="t-data-xs text-quiet mt-1">
             {solvedCount} of {contest.problems.length} marked solved

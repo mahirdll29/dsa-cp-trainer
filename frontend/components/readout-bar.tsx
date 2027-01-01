@@ -46,7 +46,7 @@ function ProviderReadout({
   if (!status) {
     return (
       <span className="t-data-xs text-quiet">
-        {tag} <span className="opacity-70">not linked</span>
+        {tag} not linked
       </span>
     );
   }
@@ -84,14 +84,17 @@ export function ReadoutBar() {
 
   return (
     <header className="border-rule bg-surface sticky top-0 z-20 border-b">
-      <div className="mx-auto flex max-w-[100rem] flex-wrap items-center gap-x-6 gap-y-2 px-4 py-2 sm:px-6">
+      <div className="mx-auto flex max-w-[100rem] flex-wrap items-baseline gap-x-6 gap-y-2 px-4 py-2 sm:px-6">
         <Link href="/" className="t-eyebrow text-ink shrink-0">
           Trainer
         </Link>
 
         {/* Real <nav> with aria-current, so the active page is announced and
             not merely coloured. */}
-        <nav aria-label="Sections" className="flex items-center gap-4">
+        <nav
+          aria-label="Sections"
+          className="flex flex-1 flex-wrap gap-x-4 gap-y-1.5 sm:flex-none"
+        >
           {links.map((link) => {
             const active = pathname === link.href;
             return (
@@ -109,24 +112,31 @@ export function ReadoutBar() {
           })}
         </nav>
 
-        <div className="order-last flex w-full flex-wrap items-center gap-x-5 gap-y-1 sm:order-none sm:w-auto">
-          <ProviderReadout
-            tag="CF"
-            status={codeforces.data}
-            loading={codeforces.loading}
-          />
-          <ProviderReadout tag="LC" status={leetcode.data} loading={leetcode.loading} />
-        </div>
+        {/* One group, so a bar too narrow for a single row wraps into two full ones. */}
+        <div className="flex w-full flex-wrap items-baseline gap-x-6 gap-y-1 sm:w-auto sm:grow">
+          <div className="flex flex-col flex-wrap gap-x-5 gap-y-1 sm:flex-row">
+            <ProviderReadout
+              tag="CF"
+              status={codeforces.data}
+              loading={codeforces.loading}
+            />
+            <ProviderReadout
+              tag="LC"
+              status={leetcode.data}
+              loading={leetcode.loading}
+            />
+          </div>
 
-        <div className="ml-auto flex items-center gap-4">
-          <span className="t-data-xs text-quiet hidden sm:inline">{user?.email}</span>
-          <button
-            type="button"
-            onClick={() => void signOut()}
-            className="t-body-sm text-quiet hover:text-ink"
-          >
-            Sign out
-          </button>
+          <div className="ml-auto flex items-baseline gap-4">
+            <span className="t-data-xs text-quiet hidden sm:inline">{user?.email}</span>
+            <button
+              type="button"
+              onClick={() => void signOut()}
+              className="t-body-sm text-quiet hover:text-ink"
+            >
+              Sign out
+            </button>
+          </div>
         </div>
       </div>
     </header>
