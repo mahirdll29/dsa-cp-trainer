@@ -57,22 +57,27 @@ const UNMEASURED = [
 
 // --- geometry, in viewBox units -------------------------------------------
 const W = 900;
-const H = 1168;
-const TRACK_X0 = 300; // score 0.0
-const TRACK_X1 = 760; // score 1.0
-const LABEL_RIGHT = 286;
+const H = 1196;
+const TRACK_X0 = 337; // score 0.0
+const TRACK_X1 = 741; // score 1.0
+const LABEL_RIGHT = 323;
 const VALUE_RIGHT = 820;
 const ROW_PITCH = 22;
 const BAR_H = 5;
-const FIRST_ROW_Y = 232;
+const FIRST_ROW_Y = 240;
+
+// The plate is drawn at 0.55 to 0.75 of its viewBox, so these land near the app's own
+// 11px. At the plain 11 units of t-data-xs they were drawn at 6px.
+const DATA = "t-data-xs text-[17px]";
+const NOTE = "t-data-xs text-[15px]";
 
 const x = (score: number) => TRACK_X0 + score * (TRACK_X1 - TRACK_X0);
 const NEUTRAL_X = x(0.5);
 const THRESHOLD_X = x(0.6);
 
 const BREAK_Y = FIRST_ROW_Y + MEASURED.length * ROW_PITCH + 16;
-const UNMEASURED_Y = BREAK_Y + 30;
-const AXIS_Y = UNMEASURED_Y + UNMEASURED.length * ROW_PITCH + 42;
+const UNMEASURED_Y = BREAK_Y + 52;
+const AXIS_Y = UNMEASURED_Y + UNMEASURED.length * ROW_PITCH + 28;
 
 export function Plate({ className }: { className?: string }) {
   const reduced = useReducedMotion();
@@ -113,14 +118,14 @@ export function Plate({ className }: { className?: string }) {
       />
 
       {/* ---- header ---- */}
-      <text x={80} y={92} className="t-data-xs" fill="var(--quiet)" letterSpacing="0.18em">
+      <text x={80} y={92} className={DATA} fill="var(--quiet)" letterSpacing="0.18em">
         PLATE I
       </text>
       <text
         x={VALUE_RIGHT}
         y={92}
         textAnchor="end"
-        className="t-data-xs"
+        className={DATA}
         fill="var(--quiet)"
         letterSpacing="0.18em"
       >
@@ -130,7 +135,7 @@ export function Plate({ className }: { className?: string }) {
       <text x={80} y={140} className="t-display-lg" fill="var(--ink)">
         The Spread
       </text>
-      <text x={80} y={168} className="t-data" fill="var(--quiet)">
+      <text x={80} y={168} className="t-data text-[17px]" fill="var(--quiet)">
         one competitor · thirty-two topics · measured, not estimated
       </text>
 
@@ -161,13 +166,13 @@ export function Plate({ className }: { className?: string }) {
       />
       <text
         x={THRESHOLD_X + 6}
-        y={FIRST_ROW_Y - 20}
-        className="t-data-xs"
+        y={FIRST_ROW_Y - 24}
+        className={DATA}
         fill="var(--quiet)"
       >
         0.60 weak
       </text>
-      <text x={NEUTRAL_X - 6} y={FIRST_ROW_Y - 20} textAnchor="end" className="t-data-xs" fill="var(--quiet)">
+      <text x={NEUTRAL_X - 6} y={FIRST_ROW_Y - 24} textAnchor="end" className={DATA} fill="var(--quiet)">
         neutral 0.50
       </text>
 
@@ -183,9 +188,9 @@ export function Plate({ className }: { className?: string }) {
           <g key={row.slug}>
             <text
               x={LABEL_RIGHT}
-              y={y + 4}
+              y={y + 6}
               textAnchor="end"
-              className="t-data-xs"
+              className={DATA}
               fill="var(--ink)"
             >
               {row.slug}
@@ -208,9 +213,9 @@ export function Plate({ className }: { className?: string }) {
 
             <text
               x={VALUE_RIGHT}
-              y={y + 4}
+              y={y + 6}
               textAnchor="end"
-              className="t-data-xs"
+              className={DATA}
               fill="var(--quiet)"
             >
               {row.score.toFixed(4)}
@@ -223,7 +228,7 @@ export function Plate({ className }: { className?: string }) {
           A labelled break, not a gap. The reader is told the rows below are a
           different KIND of thing before they see one. */}
       <line x1={80} y1={BREAK_Y} x2={VALUE_RIGHT} y2={BREAK_Y} stroke="var(--rule)" strokeWidth={1} />
-      <text x={80} y={BREAK_Y + 20} className="t-data-xs" fill="var(--quiet)" letterSpacing="0.18em">
+      <text x={80} y={BREAK_Y + 26} className={DATA} fill="var(--quiet)" letterSpacing="0.18em">
         NO EVIDENCE · 13 TOPICS · NOT SCORED
       </text>
 
@@ -237,9 +242,9 @@ export function Plate({ className }: { className?: string }) {
           <g key={slug}>
             <text
               x={LABEL_RIGHT}
-              y={y + 4}
+              y={y + 6}
               textAnchor="end"
-              className="t-data-xs"
+              className={DATA}
               fill="var(--quiet)"
             >
               {slug}
@@ -257,9 +262,9 @@ export function Plate({ className }: { className?: string }) {
             {/* An em dash, never a zero. */}
             <text
               x={VALUE_RIGHT}
-              y={y + 4}
+              y={y + 6}
               textAnchor="end"
-              className="t-data-xs"
+              className={DATA}
               fill="var(--quiet)"
             >
               —
@@ -282,9 +287,9 @@ export function Plate({ className }: { className?: string }) {
           />
           <text
             x={x(tick)}
-            y={AXIS_Y + 26}
+            y={AXIS_Y + 28}
             textAnchor="middle"
-            className="t-data-xs"
+            className={DATA}
             fill="var(--quiet)"
           >
             {tick.toFixed(2)}
@@ -295,22 +300,35 @@ export function Plate({ className }: { className?: string }) {
       {/* MARGINALIA, PLACED INSIDE THE VOID IT DESCRIBES.
           On this profile no topic's evidence falls below neutral, so the whole
           region left of the axis is genuinely empty — that emptiness is the
-          finding, not a gap to fill with decoration. The note sits in it, at
-          x=310 (clear of the label column, which ends at 286) and at rows whose
-          bars are all far to the right, so nothing overlaps. */}
-      <text x={324} y={FIRST_ROW_Y + 13 * ROW_PITCH} className="t-data-xs" fill="var(--quiet)">
-        nothing on this profile falls
-      </text>
-      <text x={324} y={FIRST_ROW_Y + 13 * ROW_PITCH + 16} className="t-data-xs" fill="var(--quiet)">
-        left of neutral. the weakness
-      </text>
-      <text x={324} y={FIRST_ROW_Y + 13 * ROW_PITCH + 32} className="t-data-xs" fill="var(--quiet)">
-        here is absence, not failure.
-      </text>
+          finding, not a gap to fill with decoration. The note is wrapped to fit
+          between the label column and the axis, at rows whose bars are all far to
+          the right, so nothing overlaps. */}
+      {[
+        "nothing on this",
+        "profile falls",
+        "left of neutral.",
+        "the weakness",
+        "here is absence,",
+        "not failure.",
+      ].map((line, index) => (
+        <text
+          key={line}
+          x={NEUTRAL_X - 14}
+          y={FIRST_ROW_Y + 12 * ROW_PITCH + index * 20}
+          textAnchor="end"
+          className={NOTE}
+          fill="var(--quiet)"
+        >
+          {line}
+        </text>
+      ))}
 
-      {/* ---- specimen line ---- */}
-      <text x={80} y={H - 62} className="t-data-xs" fill="var(--quiet)" letterSpacing="0.1em">
-        n=32 · MEASURED 19 · UNMEASURED 13 · SOURCE CODEFORCES · 543 SUBMISSIONS RESOLVED
+      {/* ---- specimen lines ---- */}
+      <text x={80} y={H - 80} className={NOTE} fill="var(--quiet)" letterSpacing="0.1em">
+        n=32 · MEASURED 19 · UNMEASURED 13
+      </text>
+      <text x={80} y={H - 58} className={NOTE} fill="var(--quiet)" letterSpacing="0.1em">
+        SOURCE CODEFORCES · 543 SUBMISSIONS RESOLVED
       </text>
     </svg>
   );
