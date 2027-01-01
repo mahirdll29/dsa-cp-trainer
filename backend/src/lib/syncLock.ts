@@ -29,6 +29,18 @@ export async function acquireSyncLock(
   return acquired.count === 1;
 }
 
+// The read side of the same escape. Reported as SYNCING, a dead sync keeps every button
+// disabled, so the retry acquireSyncLock would accept can never be pressed.
+export function reportedSyncStatus(
+  account: { syncStatus: SyncStatus; updatedAt: Date },
+  now: number = Date.now()
+): SyncStatus {
+  const stranded =
+    account.syncStatus === SyncStatus.SYNCING &&
+    now - account.updatedAt.getTime() > STALE_SYNC_MS;
+  return stranded ? SyncStatus.FAILED : account.syncStatus;
+}
+
 // lastSyncedAt advances ONLY here, on success. Moving it on failure would claim a
 // freshness we do not have, and the UI would report the data as current.
 export async function completeSync(linkedAccountId: string): Promise<void> {
