@@ -43,7 +43,7 @@ export default function DashboardPage() {
             a phone, and the 32-row diagram wants a wider viewport to be read
             properly. */}
         <div className="order-2 lg:order-1">
-          <div className="lg:sticky lg:top-20">
+          <div className="lg:sticky lg:top-16">
             {mastery.loading ? (
               <SpreadSkeleton />
             ) : mastery.error ? (
@@ -75,7 +75,7 @@ export default function DashboardPage() {
           ) : null}
 
           {recommendations.loading ? (
-            <QueueSkeleton />
+            <QueueSkeleton heading />
           ) : recommendations.error ? (
             <ErrorState
               error={recommendations.error}

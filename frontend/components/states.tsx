@@ -32,12 +32,22 @@ export function SpreadSkeleton() {
 
 export function QueueSkeleton({
   label = "Building your recommendations",
+  heading = false,
 }: {
   label?: string;
+  // For a list that brings its own heading, whose rows would otherwise drop when it lands.
+  heading?: boolean;
 } = {}) {
   return (
     <div aria-busy="true" aria-live="polite">
       <span className="sr-only">{label}</span>
+      {heading ? (
+        <div className="border-rule border-b pb-4">
+          <div className="bg-quiet/15 h-6 w-40 rounded-[2px]" />
+          <div className="bg-quiet/10 mt-2 h-4 w-64 rounded-[2px]" />
+          <div className="bg-quiet/10 mt-3 h-3 w-40 rounded-[2px]" />
+        </div>
+      ) : null}
       {Array.from({ length: 6 }).map((_, index) => (
         <div key={index} className="border-rule border-b py-4">
           <div className="bg-quiet/15 h-4 w-2/3 rounded-[2px]" />
